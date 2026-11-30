@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-11-24T11:11:15",
- "triplas": 90022,
+ "gerado_em": "2026-11-30T12:29:08",
+ "triplas": 89171,
  "graficos": [
   {
    "arquivo": "dados/graficos/estudo_caso_tecnova_iii_esteira.png",
@@ -193,24 +193,8 @@
    "descricao": "Estudo de caso: os projetos do Tecnova III (edital 23/2024), pela empresa executora e pelo coordenador, já tinham passado pela esteira de programas de inovação da FACEPE? Uma linha por projeto; ?inicio é a data de referência do projeto (início da vigência). Colunas booleanas, sempre num outro edital e com data de referência anterior a ?inicio: ?empresaEsteira     a empresa executou um projeto num programa de Ideação, Operação ou Aceleração (estágios 1 a 3 do pôster da FACEPE); ?empresaOutro       a empresa executou um projeto num programa \"A classificar\"; ?coordEsteira       o coordenador coordenou um projeto ou recebeu uma bolsa num programa dos estágios 1 a 3; ?coordOutro         o mesmo, num programa \"A classificar\"; ?coordMesmaEmpresa  o coordenador já tinha coordenado um projeto da mesma empresa. Bolsas de pós-graduação (PBPG, sem estágio) e orientações não contam aqui."
   },
   {
-   "nome": "ProgramasEEditais",
-   "descricao": "Catálogo: cada edital com o título, o programa a que pertence e o estágio de maturidade do programa (vazio nos programas sem estágio). Todos os programas da base, dentro e fora da esteira."
-  },
-  {
    "nome": "ProjetosPorRegiao",
    "descricao": "Projetos por Região de Desenvolvimento (RD) da instituição executora e por programa. nm_rde vem do Planilhão FACEPE (integrar_planilhao.py); projetos sem cruzamento com o planilhão ficam sem RD e aparecem com ?rde vazio."
-  },
-  {
-   "nome": "Top10CoordenadoresMultiEdital",
-   "descricao": "As 10 pessoas que coordenaram projetos em mais editais (só quem coordenou em mais de um), com os editais e programas de cada uma. Agrupa por id_pessoa. Não alimenta mais nenhum gráfico (desde 19/11/2026, o de trajetórias usa ParticipacoesComData); fica como consulta de exemplo."
-  },
-  {
-   "nome": "TrajetoriaCoordenadoresGlobalPEEspanha",
-   "descricao": "Trajetória completa (todos os editais em que coordenaram projetos) dos coordenadores do Global.PE Espanha (edital 22/2026): não só o que fizeram nesse edital, mas em quais outros editais/programas também aparecem. Mesma estrutura de TrajetoriaCoordenadoresTecnovaIII.sparql; a pessoa é identificada por id_pessoa."
-  },
-  {
-   "nome": "TrajetoriaCoordenadoresTecnovaIII",
-   "descricao": "Trajetória completa (todos os editais em que coordenaram projetos) dos coordenadores do Tecnova III (edital 23/2024): não só o que fizeram nesse edital, mas em quais outros editais/programas também aparecem. A pessoa é identificada por id_pessoa."
   },
   {
    "nome": "TrajetoriaTecnovaIII",

@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Painel da Trilha de Programas de Empreendedorismo Inovador de Pernambuco</title>
-  <link rel="stylesheet" href="estilo.css?v=6b06fde9">
+  <link rel="stylesheet" href="estilo.css?v=6b0dc0da">
 </head>
 <body>
 <header class="topo">
@@ -81,7 +81,7 @@
       imagem para ampliar.</p>
     <figure class="figura mapa-esteira">
       <button type="button" class="imagem-botao" data-ampliar aria-label="Ampliar o mapa da esteira">
-        <img src="dados/graficos/mapa_esteira.png?v=6b06fde9" alt="Mapa da esteira: os 18 programas em três colunas (Ideação,
+        <img src="dados/graficos/mapa_esteira.png?v=6b0dc0da" alt="Mapa da esteira: os 18 programas em três colunas (Ideação,
           Operação e Aceleração), cada um com logotipo, papel, público, dados e fluxos de pessoas"></button>
     </figure>
 
@@ -256,9 +256,9 @@
       consultas SPARQL (mostradas no fim desta seção)<span data-so-site hidden>; nesta versão para avaliação, as
       respostas foram calculadas na exportação</span>. O número de cada classe conta os indivíduos no grafo, inclusive
       os tipos inferidos pelo <em>reasoner</em> (por exemplo, quem coordena um projeto passa a ser também
-      Coordenador). <span class="exemplo-sem-valor">Tracejadas</span>: propriedades que o vocabulário prevê, mas que
-      nenhum dado preenche; por exemplo, o CPF (<code>nr_cpf</code>) nunca entra no grafo, porque as pessoas do
-      extrato são identificadas por pseudônimo.</p>
+      Coordenador). Toda propriedade do vocabulário tem valor no grafo (se alguma deixar de ter, aparece
+      <span class="exemplo-sem-valor">tracejada</span>). O vocabulário não tem propriedade de CPF: as pessoas do
+      extrato são identificadas por um pseudônimo (<code>id_pessoa</code>).</p>
     <div class="modelo-grade" id="modelo-classes"><p class="nota">Carregando…</p></div>
     <h4 class="subtitulo-modelo">Relações entre as classes</h4>
     <div class="tabela-rolagem"><table class="tabela-modelo" id="modelo-relacoes"></table></div>
@@ -325,6 +325,6 @@
 </main>
 
 <dialog id="ampliar" aria-label="Gráfico ampliado"><img alt=""><button type="button" class="fechar" aria-label="Fechar">×</button></dialog>
-<script type="module" src="js/painel.js?v=6b06fde9"></script>
+<script type="module" src="js/painel.js?v=6b0dc0da"></script>
 </body>
 </html>

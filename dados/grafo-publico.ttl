@@ -35,55 +35,38 @@ facepe:Pessoa <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Aspect> 
 facepe:Participante <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Concept> .
 facepe:Orientador <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Aspect> .
 facepe:Organizacao <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Aspect> .
-facepe:ICT <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Concept> .
 facepe:Estagio_Maturidade <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Concept> .
 facepe:Empresa <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Concept> .
 facepe:Edital <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Concept> .
 facepe:Coordenador <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Aspect> .
 facepe:Bolsista <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Aspect> .
 facepe:Bolsa <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Concept> .
-facepe:vl_investimento rdfs:range xsd:decimal ;
-	rdfs:domain facepe:Edital .
 facepe:vl_fomento rdfs:range xsd:decimal ;
-	rdfs:domain facepe:Projeto .
-facepe:vl_area_prioritaria rdfs:range xsd:boolean ;
 	rdfs:domain facepe:Projeto .
 facepe:nr_ordem_estagio rdfs:range xsd:integer ;
 	rdfs:domain facepe:Estagio_Maturidade .
-facepe:nr_cpf rdfs:range xsd:string ;
-	rdfs:domain facepe:Pessoa .
 facepe:nr_alteracoes_cronograma rdfs:range xsd:integer ;
 	rdfs:domain facepe:Edital .
 facepe:nm_titulo_projeto rdfs:range xsd:string ;
 	rdfs:domain facepe:Projeto .
-facepe:nm_sigla_ict rdfs:range xsd:string ;
-	rdfs:domain facepe:ICT .
 facepe:nm_rde rdfs:range xsd:string ;
 	rdfs:domain facepe:Projeto .
 facepe:nm_programa_cti rdfs:range xsd:string ;
 	rdfs:domain facepe:Programa_CTI .
 facepe:nm_pessoa rdfs:range xsd:string ;
 	rdfs:domain facepe:Pessoa .
-facepe:nm_pais_nacionalidade rdfs:range xsd:string ;
-	rdfs:domain facepe:Pessoa .
 facepe:nm_organizacao rdfs:range xsd:string ;
 	rdfs:domain facepe:Organizacao .
 facepe:nm_nivel_bolsa rdfs:range xsd:string ;
 	rdfs:domain facepe:Bolsa .
-facepe:nm_maior_titulacao rdfs:range xsd:string ;
-	rdfs:domain facepe:Coordenador .
 facepe:nm_estagio rdfs:range xsd:string ;
 	rdfs:domain facepe:Estagio_Maturidade .
 facepe:nm_edital rdfs:range xsd:string ;
 	rdfs:domain facepe:Edital .
-facepe:nm_cidade_endereco rdfs:range xsd:string ;
-	rdfs:domain facepe:Pessoa .
 facepe:nm_area_conhecimento_facepe rdfs:range xsd:string ;
 	rdfs:domain facepe:Projeto .
 facepe:id_projeto rdfs:range xsd:string ;
 	rdfs:domain facepe:Projeto .
-facepe:id_programa_cti rdfs:range xsd:integer ;
-	rdfs:domain facepe:Programa_CTI .
 facepe:id_pessoa rdfs:range xsd:string ;
 	rdfs:domain facepe:Pessoa .
 facepe:id_organizacao rdfs:range xsd:string ;
@@ -114,28 +97,15 @@ facepe:dt_fim rdfs:range xsd:string ;
 	rdfs:domain facepe:Processo .
 facepe:dt_cancelamento rdfs:range xsd:string ;
 	rdfs:domain facepe:Processo .
-facepe:ds_url_cv_lattes rdfs:range xsd:string ;
-	rdfs:domain facepe:Pessoa .
 facepe:ds_fonte rdfs:range xsd:string ;
 	rdfs:domain facepe:Processo .
 facepe:ds_estrutura_selecao rdfs:range xsd:string ;
 	rdfs:domain facepe:Edital .
 facepe:cd_modalidade rdfs:range xsd:string ;
 	rdfs:domain facepe:Processo .
-facepe:cd_ict_capes rdfs:range xsd:string ;
-	rdfs:domain facepe:ICT .
-facepe:cd_cat_bolsa_produtividade rdfs:range xsd:string ;
-	rdfs:domain facepe:Coordenador .
-facepe:ano_maior_titulacao rdfs:range xsd:integer ;
-	rdfs:domain facepe:Coordenador .
-facepe:an_nascimento rdfs:range xsd:integer ;
-	rdfs:domain facepe:Pessoa .
 facepe:vinculado_a_programa <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#UnreifiedRelation> ;
 	rdfs:range facepe:Programa_CTI ;
 	rdfs:domain facepe:Edital .
-facepe:vinculado_a_ict <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#UnreifiedRelation> ;
-	rdfs:range facepe:ICT ;
-	rdfs:domain facepe:Coordenador .
 facepe:vinculada_a_projeto <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#UnreifiedRelation> ;
 	rdfs:range facepe:Projeto ;
 	rdfs:domain facepe:Bolsa .
@@ -170,28 +140,25 @@ facepe:concedida_em <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Un
 	<http://opencaesar.io/oml#prefix> "facepe" ;
 	<http://opencaesar.io/oml#namespace> facepe: ;
 	a owl:Ontology .
-_:fb529d0ba36ce5cb6fd0dcbb55fa5d1 rdf:first facepe:Projeto ;
+_:e625eb133e618fc21ea8b10b8c94f72b rdf:first facepe:Projeto ;
 	rdf:rest rdf:nil .
-_:a14f677096b53fcf7c2a58fc2c7a0cc2 rdf:first facepe:Programa_CTI ;
-	rdf:rest _:fb529d0ba36ce5cb6fd0dcbb55fa5d1 .
-_:d6dc43732dafc567fa28f08f18a39f39 rdf:first facepe:Participante ;
-	rdf:rest _:a14f677096b53fcf7c2a58fc2c7a0cc2 .
-_:e7082ed4e1b2186b99534ea20d3940ae rdf:first facepe:ICT ;
-	rdf:rest _:d6dc43732dafc567fa28f08f18a39f39 .
-_:a120e277505cf58cad6575818620d4fc rdf:first facepe:Estagio_Maturidade ;
-	rdf:rest _:e7082ed4e1b2186b99534ea20d3940ae .
-_:b19639d7a6ed4ad476edfa8c5448b348 rdf:first facepe:Empresa ;
-	rdf:rest _:a120e277505cf58cad6575818620d4fc .
-_:a572d321426ff27ec71476d95d48140a rdf:first facepe:Edital ;
-	rdf:rest _:b19639d7a6ed4ad476edfa8c5448b348 .
-_:da7c5227f34daad7e26327bdc8f4c402 rdf:first facepe:Bolsa ;
-	rdf:rest _:a572d321426ff27ec71476d95d48140a .
-_:aca25e3a4ffd8fb9ac073467fb57588a owl:members _:da7c5227f34daad7e26327bdc8f4c402 ;
+_:a05afd8d77a3ed7ce7e225c65424cbf0 rdf:first facepe:Programa_CTI ;
+	rdf:rest _:e625eb133e618fc21ea8b10b8c94f72b .
+_:bde3887bdd28eb01e001bf26f948b282 rdf:first facepe:Participante ;
+	rdf:rest _:a05afd8d77a3ed7ce7e225c65424cbf0 .
+_:e602569806cdcdda380eb6be3311c8e2 rdf:first facepe:Estagio_Maturidade ;
+	rdf:rest _:bde3887bdd28eb01e001bf26f948b282 .
+_:fa901fe1956f51460067cc7e11918904 rdf:first facepe:Empresa ;
+	rdf:rest _:e602569806cdcdda380eb6be3311c8e2 .
+_:f8ed4e0cabe329d0f1e71250fa7dad03 rdf:first facepe:Edital ;
+	rdf:rest _:fa901fe1956f51460067cc7e11918904 .
+_:f6b1700f771c151da2b42ed457414e2d rdf:first facepe:Bolsa ;
+	rdf:rest _:f8ed4e0cabe329d0f1e71250fa7dad03 .
+_:e4d51d420c8157536aa3e1dcc16877da owl:members _:f6b1700f771c151da2b42ed457414e2d ;
 	a owl:AllDisjointClasses .
 facepe:Projeto rdfs:subClassOf owl:Thing .
 facepe:Programa_CTI rdfs:subClassOf owl:Thing .
 facepe:Participante rdfs:subClassOf owl:Thing .
-facepe:ICT rdfs:subClassOf owl:Thing .
 facepe:Estagio_Maturidade rdfs:subClassOf owl:Thing .
 facepe:Empresa rdfs:subClassOf owl:Thing .
 facepe:Edital rdfs:subClassOf owl:Thing .
@@ -500,12 +467,11 @@ edital:edital-bonus-tecnologico-14-2021 <http://opencaesar.io/oml#type> <http://
 	<http://opencaesar.io/oml#namespace> <http://gic.ufrpe.br/facepe-inovacao/description/bundle#> ;
 	owl:imports <http://gic.ufrpe.br/facepe-inovacao/vocabulary/bundle> , <http://gic.ufrpe.br/facepe-inovacao/description/facepe-pe> ;
 	a owl:Ontology .
-facepe:nm_maior_titulacao rdfs:subPropertyOf facepe:nm_maior_titulacao .
 facepe:coordena rdfs:subPropertyOf facepe:coordena .
 facepe:vinculado_a_programa rdfs:subPropertyOf facepe:vinculado_a_programa .
 facepe:executado_por rdfs:subPropertyOf facepe:executado_por .
 facepe:nr_ordem_estagio rdfs:subPropertyOf facepe:nr_ordem_estagio .
-<http://gic.ufrpe.br/facepe-inovacao/description/bundle/properties> owl:versionInfo "1795529316" ;
+<http://gic.ufrpe.br/facepe-inovacao/description/bundle/properties> owl:versionInfo "1796052369" ;
 	owl:imports <http://gic.ufrpe.br/facepe-inovacao/description/bundle> ;
 	rdfs:comment "Generated by Owl Reason 2.15.0" ;
 	a owl:Ontology .
@@ -514,8 +480,6 @@ facepe:nm_area_conhecimento_facepe rdfs:subPropertyOf facepe:nm_area_conheciment
 facepe:dt_cancelamento rdfs:subPropertyOf facepe:dt_cancelamento .
 facepe:dt_resultado_previsto rdfs:subPropertyOf facepe:dt_resultado_previsto .
 facepe:pertence_ao_estagio rdfs:subPropertyOf facepe:pertence_ao_estagio .
-facepe:nm_cidade_endereco rdfs:subPropertyOf facepe:nm_cidade_endereco .
-facepe:nm_sigla_ict rdfs:subPropertyOf facepe:nm_sigla_ict .
 facepe:recebe rdfs:subPropertyOf facepe:recebe .
 facepe:vinculada_a_projeto rdfs:subPropertyOf facepe:vinculada_a_projeto .
 facepe:id_bolsa rdfs:subPropertyOf facepe:id_bolsa .
@@ -529,37 +493,26 @@ facepe:dt_lancamento rdfs:subPropertyOf facepe:dt_lancamento .
 facepe:nm_nivel_bolsa rdfs:subPropertyOf facepe:nm_nivel_bolsa .
 facepe:ds_estrutura_selecao rdfs:subPropertyOf facepe:ds_estrutura_selecao .
 facepe:nr_alteracoes_cronograma rdfs:subPropertyOf facepe:nr_alteracoes_cronograma .
-facepe:ano_maior_titulacao rdfs:subPropertyOf facepe:ano_maior_titulacao .
-facepe:nm_pais_nacionalidade rdfs:subPropertyOf facepe:nm_pais_nacionalidade .
 facepe:vl_fomento rdfs:subPropertyOf facepe:vl_fomento .
-facepe:nr_cpf rdfs:subPropertyOf facepe:nr_cpf .
 facepe:id_projeto rdfs:subPropertyOf facepe:id_projeto .
-facepe:cd_ict_capes rdfs:subPropertyOf facepe:cd_ict_capes .
 facepe:nm_pessoa rdfs:subPropertyOf facepe:nm_pessoa .
 facepe:dt_publicacao rdfs:subPropertyOf facepe:dt_publicacao .
 facepe:dt_fim rdfs:subPropertyOf facepe:dt_fim .
-facepe:dt_resultado_publicado rdfs:subPropertyOf facepe:dt_resultado_publicado .
 facepe:nm_rde rdfs:subPropertyOf facepe:nm_rde .
+facepe:dt_resultado_publicado rdfs:subPropertyOf facepe:dt_resultado_publicado .
 facepe:dt_referencia rdfs:subPropertyOf facepe:dt_referencia .
 facepe:dt_fim_submissao_original rdfs:subPropertyOf facepe:dt_fim_submissao_original .
 facepe:nm_titulo_projeto rdfs:subPropertyOf facepe:nm_titulo_projeto .
 facepe:submetido_a rdfs:subPropertyOf facepe:submetido_a .
 facepe:nm_programa_cti rdfs:subPropertyOf facepe:nm_programa_cti .
 facepe:dt_inicio rdfs:subPropertyOf facepe:dt_inicio .
-facepe:cd_cat_bolsa_produtividade rdfs:subPropertyOf facepe:cd_cat_bolsa_produtividade .
 facepe:id_pessoa rdfs:subPropertyOf facepe:id_pessoa .
 facepe:nm_estagio rdfs:subPropertyOf facepe:nm_estagio .
-facepe:an_nascimento rdfs:subPropertyOf facepe:an_nascimento .
 facepe:dt_fim_submissao rdfs:subPropertyOf facepe:dt_fim_submissao .
-facepe:vl_investimento rdfs:subPropertyOf facepe:vl_investimento .
 facepe:nm_organizacao rdfs:subPropertyOf facepe:nm_organizacao .
-facepe:ds_url_cv_lattes rdfs:subPropertyOf facepe:ds_url_cv_lattes .
 facepe:orienta_bolsa rdfs:subPropertyOf facepe:orienta_bolsa .
 facepe:id_organizacao rdfs:subPropertyOf facepe:id_organizacao .
 facepe:nm_edital rdfs:subPropertyOf facepe:nm_edital .
-facepe:id_programa_cti rdfs:subPropertyOf facepe:id_programa_cti .
-facepe:vl_area_prioritaria rdfs:subPropertyOf facepe:vl_area_prioritaria .
-facepe:vinculado_a_ict rdfs:subPropertyOf facepe:vinculado_a_ict .
 edital:edital-jornada-repe-26-2024 owl:sameAs edital:edital-jornada-repe-26-2024 ;
 	facepe:vinculado_a_programa edital:programa-jornada-repe ;
 	facepe:nr_alteracoes_cronograma 0 ;
@@ -941,7 +894,7 @@ edital:edital-sebrae-startups-ne-13-2025 owl:sameAs edital:edital-sebrae-startup
 	facepe:nm_edital "SEBRAE STARTUPS NE (dados do Planilhão FACEPE; sem resultado publicado)" ;
 	facepe:id_edital "13/2025" ;
 	a owl:Thing , facepe:Edital .
-<http://gic.ufrpe.br/facepe-inovacao/description/bundle/individuals> owl:versionInfo "1795529317" ;
+<http://gic.ufrpe.br/facepe-inovacao/description/bundle/individuals> owl:versionInfo "1796052369" ;
 	owl:imports <http://gic.ufrpe.br/facepe-inovacao/description/bundle> ;
 	rdfs:comment "Generated by Owl Reason 2.15.0" ;
 	a owl:Ontology .
@@ -1552,94 +1505,78 @@ edital:edital-compet-solucoes-42-2025 owl:sameAs edital:edital-compet-solucoes-4
 	facepe:dt_fim_submissao "2026-02-12" ;
 	facepe:ds_estrutura_selecao "única" ;
 	a owl:Thing , facepe:Edital .
-facepe:nm_maior_titulacao a owl:DatatypeProperty .
 facepe:Bolsa rdfs:subClassOf facepe:Bolsa , facepe:Processo ;
 	a owl:Class .
-facepe:coordena a owl:ObjectProperty .
-facepe:vinculado_a_programa a owl:ObjectProperty .
+facepe:coordena a owl:ObjectProperty , owl:InverseFunctionalProperty .
+facepe:vinculado_a_programa a owl:ObjectProperty , owl:FunctionalProperty .
 facepe:executado_por a owl:ObjectProperty , owl:FunctionalProperty .
 facepe:Bolsista rdfs:subClassOf facepe:Bolsista , facepe:Pessoa ;
 	a owl:Class .
 facepe:Projeto rdfs:subClassOf facepe:Projeto , facepe:Processo ;
 	a owl:Class .
-facepe:nr_ordem_estagio a owl:DatatypeProperty .
+facepe:nr_ordem_estagio a owl:DatatypeProperty , owl:FunctionalProperty .
 facepe:orienta_projeto a owl:ObjectProperty .
-facepe:nm_area_conhecimento_facepe a owl:DatatypeProperty .
-facepe:dt_cancelamento a owl:DatatypeProperty .
-facepe:dt_resultado_previsto a owl:DatatypeProperty .
+facepe:nm_area_conhecimento_facepe a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_cancelamento a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_resultado_previsto a owl:DatatypeProperty , owl:FunctionalProperty .
 facepe:pertence_ao_estagio a owl:ObjectProperty , owl:FunctionalProperty .
-facepe:nm_cidade_endereco a owl:DatatypeProperty .
 facepe:Organizacao rdfs:subClassOf facepe:Organizacao ;
 	a owl:Class .
 facepe:Estagio_Maturidade rdfs:subClassOf facepe:Estagio_Maturidade ;
 	a owl:Class .
 facepe:Pessoa rdfs:subClassOf facepe:Pessoa ;
 	a owl:Class .
-facepe:nm_sigla_ict a owl:DatatypeProperty .
-facepe:recebe a owl:ObjectProperty .
-facepe:vinculada_a_projeto a owl:ObjectProperty .
-facepe:id_bolsa a owl:DatatypeProperty .
+facepe:recebe a owl:ObjectProperty , owl:InverseFunctionalProperty .
+facepe:vinculada_a_projeto a owl:ObjectProperty , owl:FunctionalProperty .
+facepe:id_bolsa a owl:DatatypeProperty , owl:FunctionalProperty .
 facepe:Empresa rdfs:subClassOf facepe:Empresa , facepe:Organizacao ;
 	a owl:Class .
 owl:topDataProperty a owl:DatatypeProperty .
 owl:topObjectProperty a owl:ObjectProperty , owl:TransitiveProperty , owl:SymmetricProperty .
-facepe:ds_fonte a owl:DatatypeProperty .
-facepe:dt_relatorio_final a owl:DatatypeProperty .
-facepe:cd_modalidade a owl:DatatypeProperty .
-facepe:concedida_em a owl:ObjectProperty .
-facepe:id_edital a owl:DatatypeProperty .
-facepe:dt_lancamento a owl:DatatypeProperty .
+facepe:ds_fonte a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_relatorio_final a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:cd_modalidade a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:concedida_em a owl:ObjectProperty , owl:FunctionalProperty .
+facepe:id_edital a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_lancamento a owl:DatatypeProperty , owl:FunctionalProperty .
 owl:Thing a owl:Class .
 facepe:Participante rdfs:subClassOf facepe:Participante , facepe:Pessoa ;
 	a owl:Class .
-facepe:nm_nivel_bolsa a owl:DatatypeProperty .
-facepe:ds_estrutura_selecao a owl:DatatypeProperty .
-facepe:nr_alteracoes_cronograma a owl:DatatypeProperty .
-facepe:ano_maior_titulacao a owl:DatatypeProperty .
+facepe:nm_nivel_bolsa a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:ds_estrutura_selecao a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:nr_alteracoes_cronograma a owl:DatatypeProperty , owl:FunctionalProperty .
 facepe:Edital rdfs:subClassOf facepe:Edital ;
 	a owl:Class .
-facepe:nm_pais_nacionalidade a owl:DatatypeProperty .
-facepe:vl_fomento a owl:DatatypeProperty .
-facepe:nr_cpf a owl:DatatypeProperty .
-<http://gic.ufrpe.br/facepe-inovacao/description/bundle/classes> owl:versionInfo "1795529316" ;
+facepe:vl_fomento a owl:DatatypeProperty , owl:FunctionalProperty .
+<http://gic.ufrpe.br/facepe-inovacao/description/bundle/classes> owl:versionInfo "1796052368" ;
 	owl:imports <http://gic.ufrpe.br/facepe-inovacao/description/bundle> ;
 	rdfs:comment "Generated by Owl Reason 2.15.0" ;
 	a owl:Ontology .
-facepe:id_projeto a owl:DatatypeProperty .
-facepe:cd_ict_capes a owl:DatatypeProperty .
-facepe:nm_pessoa a owl:DatatypeProperty .
+facepe:id_projeto a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:nm_pessoa a owl:DatatypeProperty , owl:FunctionalProperty .
 facepe:Programa_CTI rdfs:subClassOf facepe:Programa_CTI ;
 	a owl:Class .
-facepe:dt_publicacao a owl:DatatypeProperty .
-facepe:dt_fim a owl:DatatypeProperty .
+facepe:dt_publicacao a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_fim a owl:DatatypeProperty , owl:FunctionalProperty .
 owl:Nothing a owl:Class .
-facepe:dt_resultado_publicado a owl:DatatypeProperty .
-facepe:nm_rde a owl:DatatypeProperty .
-facepe:dt_referencia a owl:DatatypeProperty .
-facepe:dt_fim_submissao_original a owl:DatatypeProperty .
-facepe:ICT rdfs:subClassOf facepe:ICT , facepe:Organizacao ;
-	a owl:Class .
+facepe:nm_rde a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_resultado_publicado a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_referencia a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_fim_submissao_original a owl:DatatypeProperty , owl:FunctionalProperty .
 facepe:Coordenador rdfs:subClassOf facepe:Coordenador , facepe:Pessoa ;
 	a owl:Class .
-facepe:nm_titulo_projeto a owl:DatatypeProperty .
-facepe:submetido_a a owl:ObjectProperty .
+facepe:nm_titulo_projeto a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:submetido_a a owl:ObjectProperty , owl:FunctionalProperty .
 facepe:Orientador rdfs:subClassOf facepe:Orientador , facepe:Pessoa ;
 	a owl:Class .
-facepe:nm_programa_cti a owl:DatatypeProperty .
-facepe:dt_inicio a owl:DatatypeProperty .
-facepe:cd_cat_bolsa_produtividade a owl:DatatypeProperty .
-facepe:id_pessoa a owl:DatatypeProperty .
-facepe:nm_estagio a owl:DatatypeProperty .
-facepe:an_nascimento a owl:DatatypeProperty .
-facepe:dt_fim_submissao a owl:DatatypeProperty .
-facepe:vl_investimento a owl:DatatypeProperty .
-facepe:nm_organizacao a owl:DatatypeProperty .
-facepe:ds_url_cv_lattes a owl:DatatypeProperty .
+facepe:nm_programa_cti a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_inicio a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:id_pessoa a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:nm_estagio a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:dt_fim_submissao a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:nm_organizacao a owl:DatatypeProperty , owl:FunctionalProperty .
 facepe:Processo rdfs:subClassOf facepe:Processo ;
 	a owl:Class .
 facepe:orienta_bolsa a owl:ObjectProperty .
-facepe:id_organizacao a owl:DatatypeProperty .
-facepe:nm_edital a owl:DatatypeProperty .
-facepe:id_programa_cti a owl:DatatypeProperty .
-facepe:vl_area_prioritaria a owl:DatatypeProperty .
-facepe:vinculado_a_ict a owl:ObjectProperty .
+facepe:id_organizacao a owl:DatatypeProperty , owl:FunctionalProperty .
+facepe:nm_edital a owl:DatatypeProperty , owl:FunctionalProperty .
