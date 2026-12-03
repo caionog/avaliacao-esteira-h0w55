@@ -1,0 +1,26 @@
+PREFIX facepe: <http://gic.ufrpe.br/facepe-inovacao/vocabulary/facepe#>
+
+# De bolsista a coordenador (01/12/2026): pessoas que receberam uma bolsa de projeto (BFI ou
+# BCT, as "bolsas de projetos específicos" da FACEPE, de quem trabalha num projeto ou de quem
+# empreende) num programa da esteira e, depois (data de referência posterior), coordenaram um
+# projeto num programa da esteira. Uma linha por pessoa, bolsa e projeto coordenado, com o
+# programa e o estágio de cada um. Mostra a mudança de papel ao longo da esteira, que o mapa
+# antigo escondia ao tratar bolsista e coordenador como o mesmo tipo de beneficiário.
+SELECT DISTINCT ?id ?programaBolsa ?ordemBolsa ?dataBolsa ?programaProjeto ?ordemProjeto ?dataProjeto
+WHERE {
+	?pessoa facepe:id_pessoa ?id ;
+		facepe:recebe ?bolsa ;
+		facepe:coordena ?projeto .
+	?bolsa facepe:cd_modalidade ?modalidade ;
+		facepe:dt_referencia ?dataBolsa ;
+		facepe:concedida_em/facepe:vinculado_a_programa ?progBolsa .
+	FILTER (?modalidade IN ("BFI", "BCT"))
+	?progBolsa facepe:nm_programa_cti ?programaBolsa ;
+		facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemBolsa .
+	?projeto facepe:dt_referencia ?dataProjeto ;
+		facepe:submetido_a/facepe:vinculado_a_programa ?progProjeto .
+	?progProjeto facepe:nm_programa_cti ?programaProjeto ;
+		facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemProjeto .
+	FILTER (?dataBolsa < ?dataProjeto)
+}
+ORDER BY ?id ?dataBolsa ?dataProjeto

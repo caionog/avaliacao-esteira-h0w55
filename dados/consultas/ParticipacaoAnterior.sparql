@@ -5,11 +5,11 @@ PREFIX facepe: <http://gic.ufrpe.br/facepe-inovacao/vocabulary/facepe#>
 # estágios, ?inicio é a data de referência do seu primeiro projeto no estágio, e cada
 # coluna booleana diz se, antes dessa data, ela já tinha:
 #   - coordenado um projeto em programa de Ideação, Operação ou Aceleração, ou em
-#     programa sem estágio definido (?coordenouOutro: "A classificar");
+#     programa fora da esteira (?coordenouOutro: transversal ou fora da oferta atual);
 #   - recebido uma bolsa de programa de inovação (BFI, BCT) ou de pós-graduação (IBPG);
 #   - orientado um projeto ou uma bolsa.
 # Para a versão só com a esteira (os programas de Ideação, Operação e Aceleração, sem os
-# "A classificar" nem a pós-graduação), ?bolsaEsteira e ?orientouEsteira restringem a bolsa e
+# programas fora da esteira nem a pós-graduação), ?bolsaEsteira e ?orientouEsteira restringem a bolsa e
 # a orientação a editais de programas da esteira; as colunas de coordenação por estágio já
 # separam a esteira (?coordenouIdeacao/Operacao/Aceleracao) do resto (?coordenouOutro).
 # Estágios comparados pela ordem (1 = Ideação, 2 = Operação, 3 = Aceleração); datas são

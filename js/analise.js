@@ -1,18 +1,27 @@
 // analise.js — passagem anterior pela esteira dos projetos de um edital, pela empresa e pelo
 // coordenador. É a mesma conta de scrapper/visualizar_estudo_caso.py, generalizada para
 // qualquer edital: "esteira" = programas com estágio de ordem 1 a 3 (Ideação, Operação,
-// Aceleração); "a classificar" é contado à parte; bolsa de pós-graduação (sem estágio) não
-// conta como passagem. Funções puras, testadas em painel/testes/.
+// Aceleração, na classificação da FACEPE de nov/2026); os programas de inovação fora da esteira
+// (transversais e os que não estão na oferta atual, como PAPPE e PEPE) são contados à parte; bolsa
+// de pós-graduação (PBPG) não conta como passagem. Funções puras, testadas em painel/testes/.
 
 export const ESTAGIOS = [
   { chave: 1, nome: 'Ideação' }, { chave: 2, nome: 'Operação' }, { chave: 3, nome: 'Aceleração' },
-  { chave: 'outro', nome: 'A classificar' },
+  { chave: 'outro', nome: 'Fora da esteira' },
 ];
 
-/** Estágio de uma participação: 1, 2 ou 3 (esteira), 'outro' (a classificar) ou null (sem estágio). */
+/** O programa de pós-graduação: não é programa de inovação e não conta como passagem. */
+export const POS_GRADUACAO = 'PBPG';
+
+/**
+ * Estágio de uma participação: 1, 2 ou 3 (esteira), 'outro' (programa de inovação fora da
+ * esteira: transversal, com estágio sem ordem, ou fora da oferta atual, sem estágio) ou null
+ * (pós-graduação).
+ */
 export function estagioDe(participacao) {
   if (participacao.ordem) return participacao.ordem;
-  return participacao.estagio ? 'outro' : null;
+  if (participacao.estagio) return 'outro';
+  return participacao.programa && participacao.programa !== POS_GRADUACAO ? 'outro' : null;
 }
 
 /** Junta os projetos do edital e as linhas da trajetória (resultados SPARQL já simplificados). */
@@ -75,7 +84,7 @@ export function resumir(projetos) {
     projetos: projetos.length,
     comEmpresa: projetos.filter(p => p.empresa).length,
     esteira: casos([1, 2, 3]),
-    comAClassificar: casos([1, 2, 3, 'outro']),
+    comForaDaEsteira: casos([1, 2, 3, 'outro']),
     porEstagio,
     coordenadorComProjetoAntes: coordenouAntes.length,
     pelaMesmaEmpresa: mesma.length,

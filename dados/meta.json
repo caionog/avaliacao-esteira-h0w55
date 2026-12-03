@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-11-30T12:29:08",
- "triplas": 89171,
+ "gerado_em": "2026-12-01T19:10:22",
+ "triplas": 89165,
  "graficos": [
   {
    "arquivo": "dados/graficos/estudo_caso_tecnova_iii_esteira.png",
@@ -59,7 +59,7 @@
   {
    "arquivo": "dados/graficos/mapa_esteira.png",
    "titulo": "Mapa da esteira",
-   "descricao": "Os 18 programas, com logotipo, papel, público, dados e fluxos (Introdução do painel).",
+   "descricao": "Os 20 programas (classificação da FACEPE, nov/2026), com logotipo, papel, público e dados.",
    "com_nomes": false
   },
   {
@@ -81,27 +81,33 @@
    "com_nomes": false
   },
   {
-   "arquivo": "dados/graficos/movimentos_esteira.png",
-   "titulo": "Movimentos entre os programas",
-   "descricao": "Fluxos de 3 ou mais pessoas de um programa da esteira para o seguinte, pela direção.",
+   "arquivo": "dados/graficos/perfil_esteira.png",
+   "titulo": "Como pessoas e empresas usam a esteira",
+   "descricao": "Quantos editais e quantos estágios cada pessoa e empresa teve, separando coordenação e bolsa.",
    "com_nomes": false
   },
   {
-   "arquivo": "dados/graficos/movimentos_esteira_matriz.png",
-   "titulo": "Movimentos entre os programas: todos os fluxos",
-   "descricao": "Matriz de onde para onde, com todos os fluxos de pessoas, inclusive os de 1 ou 2.",
+   "arquivo": "dados/graficos/coparticipacao_estagios.png",
+   "titulo": "Apoios em programas diferentes: em que ordem e se ao mesmo tempo",
+   "descricao": "Pares de apoios da mesma pessoa ou empresa, pelo estágio de cada um e pela relação no tempo.",
    "com_nomes": false
   },
   {
-   "arquivo": "dados/graficos/continuidade_esteira.png",
-   "titulo": "Continuidade na esteira",
-   "descricao": "Pessoas e empresas apoiadas depois em outro programa da esteira (entradas até 09/2024).",
+   "arquivo": "dados/graficos/coparticipacao_programas.png",
+   "titulo": "Pessoas em comum entre os programas",
+   "descricao": "Quantas pessoas cada par de programas da esteira tem em comum, sem direção.",
+   "com_nomes": false
+  },
+  {
+   "arquivo": "dados/graficos/bolsista_coordenador.png",
+   "titulo": "De bolsista a coordenador",
+   "descricao": "Quem recebeu bolsa de projeto e, depois, coordenou projeto, pelo estágio de cada um.",
    "com_nomes": false
   },
   {
    "arquivo": "dados/graficos/desfecho_processos_esteira.png",
    "titulo": "Desfecho dos processos",
-   "descricao": "Concluídos, sem relatório, em andamento e cancelados (9 programas do extrato; consulta DesfechoProcessos).",
+   "descricao": "Concluídos, sem relatório, em andamento e cancelados (programas do extrato; consulta DesfechoProcessos).",
    "com_nomes": false
   },
   {
@@ -161,12 +167,24 @@
  ],
  "consultas": [
   {
+   "nome": "ApoiosPorEstagio",
+   "descricao": "Perfil de cada participante na esteira (01/12/2026): uma linha por pessoa ou empresa e por estágio em que ela teve apoio (Ideação, Operação ou Aceleração, classificação da FACEPE de nov/2026), com quantos editais e programas, a primeira e a última data de referência (AAAA-MM-DD) e o papel: ?coordenacao = 1 se coordenou projeto (pessoa) ou executou projeto (empresa); ?bolsa = 1 se recebeu bolsa de projeto (BFI ou BCT, as \"bolsas de projetos específicos\" da FACEPE, de quem trabalha num projeto ou de quem empreende). A esteira não é tratada como escada: um participante pode ter apoio em vários estágios, em qualquer ordem. Alimenta o perfil de fluidez e o alcance da esteira (scrapper/visualizar_esteira_fluida.py). Programas transversais e fora da oferta atual não têm nr_ordem_estagio e ficam de fora pelo próprio padrão da consulta."
+  },
+  {
+   "nome": "BolsistaDepoisCoordenador",
+   "descricao": "De bolsista a coordenador (01/12/2026): pessoas que receberam uma bolsa de projeto (BFI ou BCT, as \"bolsas de projetos específicos\" da FACEPE, de quem trabalha num projeto ou de quem empreende) num programa da esteira e, depois (data de referência posterior), coordenaram um projeto num programa da esteira. Uma linha por pessoa, bolsa e projeto coordenado, com o programa e o estágio de cada um. Mostra a mudança de papel ao longo da esteira, que o mapa antigo escondia ao tratar bolsista e coordenador como o mesmo tipo de beneficiário."
+  },
+  {
    "nome": "CalendarioEditais",
    "descricao": "Calendário dos editais da esteira (programas de Ideação, Operação e Aceleração): a primeira janela de entrada de cada edital (lançamento, fim da submissão depois das prorrogações e a data original, resultado previsto e publicado), a estrutura da seleção (única, fases, rodadas, fluxo contínuo) e o número de documentos que alteraram o cronograma. Datas em AAAA-MM-DD."
   },
   {
    "nome": "CoordenadoresEmMultiplosEditais",
    "descricao": "Pessoas que coordenaram projetos em mais de um edital. Agrupa por id_pessoa: quem está no Planilhão FACEPE é identificado pelo pseudônimo do CPF; quem só aparece nos PDFs, pelo nome publicado."
+  },
+  {
+   "nome": "CoparticipacaoProgramas",
+   "descricao": "Coparticipação entre programas da esteira (01/12/2026): cada par de apoios da mesma pessoa ou da mesma empresa em dois programas diferentes da esteira, com o papel em cada um e a relação no tempo, sem julgar a direção. O apoio que começou primeiro é o \"antes\" (início da vigência ou, sem ela, data de referência; no empate, a ordem alfabética do programa); ?relacao diz se o seguinte começou antes do fim do primeiro (\"ao mesmo tempo\"), depois dele (\"depois\") ou se o primeiro não tem data de fim (\"sem data de fim\"). Papéis: \"coordenação\" (coordenou projeto), \"bolsa de projeto\" (recebeu bolsa BFI ou BCT, as \"bolsas de projetos específicos\" da FACEPE, de quem trabalha num projeto ou de quem empreende) e \"empresa executora\". Substitui o \"vem de / segue para\" do mapa antigo, que ordenava os programas como degraus. Alimenta a coparticipação entre estágios e programas e a simultaneidade (scrapper/visualizar_esteira_fluida.py)."
   },
   {
    "nome": "DesfechoProcessos",
@@ -178,7 +196,7 @@
   },
   {
    "nome": "ParticipacaoAnterior",
-   "descricao": "Hipótese: quem coordena um projeto num programa de Operação ou de Aceleração já tinha participado antes de algum programa da FACEPE. Para cada pessoa e cada um desses dois estágios, ?inicio é a data de referência do seu primeiro projeto no estágio, e cada coluna booleana diz se, antes dessa data, ela já tinha: - coordenado um projeto em programa de Ideação, Operação ou Aceleração, ou em programa sem estágio definido (?coordenouOutro: \"A classificar\"); - recebido uma bolsa de programa de inovação (BFI, BCT) ou de pós-graduação (IBPG); - orientado um projeto ou uma bolsa. Para a versão só com a esteira (os programas de Ideação, Operação e Aceleração, sem os \"A classificar\" nem a pós-graduação), ?bolsaEsteira e ?orientouEsteira restringem a bolsa e a orientação a editais de programas da esteira; as colunas de coordenação por estágio já separam a esteira (?coordenouIdeacao/Operacao/Aceleracao) do resto (?coordenouOutro). Estágios comparados pela ordem (1 = Ideação, 2 = Operação, 3 = Aceleração); datas são texto AAAA-MM-DD, que se compara na ordem cronológica."
+   "descricao": "Hipótese: quem coordena um projeto num programa de Operação ou de Aceleração já tinha participado antes de algum programa da FACEPE. Para cada pessoa e cada um desses dois estágios, ?inicio é a data de referência do seu primeiro projeto no estágio, e cada coluna booleana diz se, antes dessa data, ela já tinha: - coordenado um projeto em programa de Ideação, Operação ou Aceleração, ou em programa fora da esteira (?coordenouOutro: transversal ou fora da oferta atual); - recebido uma bolsa de programa de inovação (BFI, BCT) ou de pós-graduação (IBPG); - orientado um projeto ou uma bolsa. Para a versão só com a esteira (os programas de Ideação, Operação e Aceleração, sem os programas fora da esteira nem a pós-graduação), ?bolsaEsteira e ?orientouEsteira restringem a bolsa e a orientação a editais de programas da esteira; as colunas de coordenação por estágio já separam a esteira (?coordenouIdeacao/Operacao/Aceleracao) do resto (?coordenouOutro). Estágios comparados pela ordem (1 = Ideação, 2 = Operação, 3 = Aceleração); datas são texto AAAA-MM-DD, que se compara na ordem cronológica."
   },
   {
    "nome": "ParticipacoesComData",
@@ -186,11 +204,11 @@
   },
   {
    "nome": "ParticipacoesNaEsteira",
-   "descricao": "Participações de pessoas e de empresas nos programas da esteira, com as datas do processo. Uma linha por participante e processo: a pessoa que coordenou o projeto ou recebeu a bolsa, ou a empresa que executou o projeto (executado_por). Orientações não contam. Alimenta o mapa da esteira, os movimentos entre programas e a matriz de fluxos (scrapper/figura_esteira.py) e a continuidade depois de cada programa (scrapper/medir_continuidade.py): a ordem no tempo vem de dt_referencia, e o desempate entre processos da mesma data é feito no script, pela ordem dos editais. Só a esteira: o estágio \"A classificar\" não tem nr_ordem_estagio, então os programas fora das três colunas do pôster ficam de fora pelo próprio padrão da consulta."
+   "descricao": "Participações de pessoas e de empresas nos programas da esteira, com as datas do processo. Uma linha por participante e processo: a pessoa que coordenou o projeto ou recebeu a bolsa, ou a empresa que executou o projeto (executado_por). Orientações não contam. Alimenta o mapa da esteira, os movimentos entre programas e a matriz de fluxos (scrapper/figura_esteira.py) e a continuidade depois de cada programa (scrapper/medir_continuidade.py): a ordem no tempo vem de dt_referencia, e o desempate entre processos da mesma data é feito no script, pela ordem dos editais. Só a esteira (classificação da FACEPE de nov/2026): a categoria \"Transversal\" não tem nr_ordem_estagio e os programas fora da oferta atual não têm estágio, então ficam de fora pelo próprio padrão da consulta."
   },
   {
    "nome": "PassagemAnteriorTecnovaIII",
-   "descricao": "Estudo de caso: os projetos do Tecnova III (edital 23/2024), pela empresa executora e pelo coordenador, já tinham passado pela esteira de programas de inovação da FACEPE? Uma linha por projeto; ?inicio é a data de referência do projeto (início da vigência). Colunas booleanas, sempre num outro edital e com data de referência anterior a ?inicio: ?empresaEsteira     a empresa executou um projeto num programa de Ideação, Operação ou Aceleração (estágios 1 a 3 do pôster da FACEPE); ?empresaOutro       a empresa executou um projeto num programa \"A classificar\"; ?coordEsteira       o coordenador coordenou um projeto ou recebeu uma bolsa num programa dos estágios 1 a 3; ?coordOutro         o mesmo, num programa \"A classificar\"; ?coordMesmaEmpresa  o coordenador já tinha coordenado um projeto da mesma empresa. Bolsas de pós-graduação (PBPG, sem estágio) e orientações não contam aqui."
+   "descricao": "Estudo de caso: os projetos do Tecnova III (edital 23/2024), pela empresa executora e pelo coordenador, já tinham passado pela esteira de programas de inovação da FACEPE? Uma linha por projeto; ?inicio é a data de referência do projeto (início da vigência). Colunas booleanas, sempre num outro edital e com data de referência anterior a ?inicio: ?empresaEsteira     a empresa executou um projeto num programa de Ideação, Operação ou Aceleração (estágios 1 a 3, classificação da FACEPE de nov/2026); ?empresaOutro       a empresa executou um projeto num programa de inovação fora da esteira (transversal ou programa que não está na oferta atual); ?coordEsteira       o coordenador coordenou um projeto ou recebeu uma bolsa num programa dos estágios 1 a 3; ?coordOutro         o mesmo, num programa de inovação fora da esteira; ?coordMesmaEmpresa  o coordenador já tinha coordenado um projeto da mesma empresa. Bolsas de pós-graduação (modalidade IBPG) e orientações não contam aqui."
   },
   {
    "nome": "ProjetosPorRegiao",

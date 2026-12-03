@@ -140,21 +140,21 @@ facepe:concedida_em <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#Un
 	<http://opencaesar.io/oml#prefix> "facepe" ;
 	<http://opencaesar.io/oml#namespace> facepe: ;
 	a owl:Ontology .
-_:e625eb133e618fc21ea8b10b8c94f72b rdf:first facepe:Projeto ;
+_:fcfbb744e939b6082d0bf37862da6667 rdf:first facepe:Projeto ;
 	rdf:rest rdf:nil .
-_:a05afd8d77a3ed7ce7e225c65424cbf0 rdf:first facepe:Programa_CTI ;
-	rdf:rest _:e625eb133e618fc21ea8b10b8c94f72b .
-_:bde3887bdd28eb01e001bf26f948b282 rdf:first facepe:Participante ;
-	rdf:rest _:a05afd8d77a3ed7ce7e225c65424cbf0 .
-_:e602569806cdcdda380eb6be3311c8e2 rdf:first facepe:Estagio_Maturidade ;
-	rdf:rest _:bde3887bdd28eb01e001bf26f948b282 .
-_:fa901fe1956f51460067cc7e11918904 rdf:first facepe:Empresa ;
-	rdf:rest _:e602569806cdcdda380eb6be3311c8e2 .
-_:f8ed4e0cabe329d0f1e71250fa7dad03 rdf:first facepe:Edital ;
-	rdf:rest _:fa901fe1956f51460067cc7e11918904 .
-_:f6b1700f771c151da2b42ed457414e2d rdf:first facepe:Bolsa ;
-	rdf:rest _:f8ed4e0cabe329d0f1e71250fa7dad03 .
-_:e4d51d420c8157536aa3e1dcc16877da owl:members _:f6b1700f771c151da2b42ed457414e2d ;
+_:f8094118f76818e7304e85c6f520626c rdf:first facepe:Programa_CTI ;
+	rdf:rest _:fcfbb744e939b6082d0bf37862da6667 .
+_:b434b0f1f8f9aecbc5caa0f256530b2f rdf:first facepe:Participante ;
+	rdf:rest _:f8094118f76818e7304e85c6f520626c .
+_:e73738017e8af679c0560aa3b7fc2e57 rdf:first facepe:Estagio_Maturidade ;
+	rdf:rest _:b434b0f1f8f9aecbc5caa0f256530b2f .
+_:e0bb2f65f19b053caf76ab5b9cc569ca rdf:first facepe:Empresa ;
+	rdf:rest _:e73738017e8af679c0560aa3b7fc2e57 .
+_:ea3ba5a65543d8a1e44b5f70bfcf73e3 rdf:first facepe:Edital ;
+	rdf:rest _:e0bb2f65f19b053caf76ab5b9cc569ca .
+_:b3512ec7cff35b62dc2a34efd87909b rdf:first facepe:Bolsa ;
+	rdf:rest _:ea3ba5a65543d8a1e44b5f70bfcf73e3 .
+_:c1b8a2ff882bd4fd711cc0db55b0f39d owl:members _:b3512ec7cff35b62dc2a34efd87909b ;
 	a owl:AllDisjointClasses .
 facepe:Projeto rdfs:subClassOf owl:Thing .
 facepe:Programa_CTI rdfs:subClassOf owl:Thing .
@@ -174,7 +174,7 @@ edital:programa-transforma-mulher-pe <http://opencaesar.io/oml#type> <http://ope
 	a owl:NamedIndividual .
 edital:programa-tecnova <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
-edital:programa-sebrae-startups-ne <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
+edital:programa-startup-ne <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:programa-redes-de-inovacao <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
@@ -200,7 +200,9 @@ edital:programa-jornada-repe <http://opencaesar.io/oml#type> <http://opencaesar.
 	a owl:NamedIndividual .
 edital:programa-ipecti <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
-edital:programa-inovacao-aberta <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
+edital:programa-inovacao-aberta-para-desafios-sociais <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
+	a owl:NamedIndividual .
+edital:programa-inovacao-aberta-para-desafios-digitais <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:programa-inova-c-a-t <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
@@ -226,21 +228,19 @@ edital:programa-compet-medio-tec <http://opencaesar.io/oml#type> <http://opencae
 	a owl:NamedIndividual .
 edital:programa-compet-competitividade-territorial <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
-edital:programa-compet-ame <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
-	a owl:NamedIndividual .
 edital:programa-cientista-arretado <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:programa-centelha <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:programa-bonus-tecnologico <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
+edital:estagio-transversal <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
+	a owl:NamedIndividual .
 edital:estagio-operacao <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:estagio-ideacao <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:estagio-aceleracao <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
-	a owl:NamedIndividual .
-edital:estagio-a-classificar <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:edital-transforma-pe-23-2025 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
@@ -252,7 +252,7 @@ edital:edital-tecnova-23-2024 <http://opencaesar.io/oml#type> <http://opencaesar
 	a owl:NamedIndividual .
 edital:edital-tecnova-12-2014 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
-edital:edital-sebrae-startups-ne-13-2025 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
+edital:edital-startup-ne-13-2025 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:edital-redes-de-inovacao-21-2023 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
@@ -388,9 +388,9 @@ edital:edital-ipecti-20-2024 <http://opencaesar.io/oml#type> <http://opencaesar.
 	a owl:NamedIndividual .
 edital:edital-ipecti-16-2024 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
-edital:edital-inovacao-aberta-33-2025 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
+edital:edital-inovacao-aberta-para-desafios-sociais-33-2025 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
-edital:edital-inovacao-aberta-23-2026 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
+edital:edital-inovacao-aberta-para-desafios-digitais-23-2026 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:edital-global-pe-29-2026 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
@@ -432,6 +432,8 @@ edital:edital-compet-residencia-tecnologica-06-2025 <http://opencaesar.io/oml#ty
 	a owl:NamedIndividual .
 edital:edital-compet-mulheres-08-2026 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
+edital:edital-compet-mulheres-08-2024 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
+	a owl:NamedIndividual .
 edital:edital-compet-medio-tec-19-2025 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:edital-compet-medio-tec-17-2026 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
@@ -439,8 +441,6 @@ edital:edital-compet-medio-tec-17-2026 <http://opencaesar.io/oml#type> <http://o
 edital:edital-compet-medio-tec-04-2024 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:edital-compet-competitividade-territorial-33-2022 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
-	a owl:NamedIndividual .
-edital:edital-compet-ame-08-2024 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
 edital:edital-cientista-arretado-40-2024 <http://opencaesar.io/oml#type> <http://opencaesar.io/oml#ConceptInstance> ;
 	a owl:NamedIndividual .
@@ -471,7 +471,7 @@ facepe:coordena rdfs:subPropertyOf facepe:coordena .
 facepe:vinculado_a_programa rdfs:subPropertyOf facepe:vinculado_a_programa .
 facepe:executado_por rdfs:subPropertyOf facepe:executado_por .
 facepe:nr_ordem_estagio rdfs:subPropertyOf facepe:nr_ordem_estagio .
-<http://gic.ufrpe.br/facepe-inovacao/description/bundle/properties> owl:versionInfo "1796052369" ;
+<http://gic.ufrpe.br/facepe-inovacao/description/bundle/properties> owl:versionInfo "1796160706" ;
 	owl:imports <http://gic.ufrpe.br/facepe-inovacao/description/bundle> ;
 	rdfs:comment "Generated by Owl Reason 2.15.0" ;
 	a owl:Ontology .
@@ -555,12 +555,6 @@ edital:edital-compet-medio-tec-17-2026 owl:sameAs edital:edital-compet-medio-tec
 	facepe:dt_fim_submissao "2026-06-19" ;
 	facepe:ds_estrutura_selecao "única" ;
 	a owl:Thing , facepe:Edital .
-edital:edital-compet-ame-08-2024 owl:sameAs edital:edital-compet-ame-08-2024 ;
-	facepe:vinculado_a_programa edital:programa-compet-ame ;
-	facepe:nm_edital "Resultado Final do Edital nº 08/2024-Facepe – Compet AME: Acelerando Mulheres Empreendedoras" ;
-	facepe:id_edital "08/2024" ;
-	facepe:dt_publicacao "22 de julho de 2024" ;
-	a owl:Thing , facepe:Edital .
 edital:edital-pbpg-18-2014 owl:sameAs edital:edital-pbpg-18-2014 ;
 	facepe:vinculado_a_programa edital:programa-pbpg ;
 	facepe:nm_edital "PBPG 2015.1" ;
@@ -623,10 +617,6 @@ edital:edital-pro-startups-operacao-21-2021 owl:sameAs edital:edital-pro-startup
 	facepe:dt_fim_submissao "2021-11-26" ;
 	facepe:ds_estrutura_selecao "fases" ;
 	a owl:Thing , facepe:Edital .
-edital:programa-inovacao-aberta owl:sameAs edital:programa-inovacao-aberta ;
-	facepe:pertence_ao_estagio edital:estagio-aceleracao ;
-	facepe:nm_programa_cti "Inovação Aberta" ;
-	a owl:Thing , facepe:Programa_CTI .
 edital:edital-transforma-mulher-pe-05-2024 owl:sameAs edital:edital-transforma-mulher-pe-05-2024 ;
 	facepe:vinculado_a_programa edital:programa-transforma-mulher-pe ;
 	facepe:nm_edital "Resultado Final do Edital nº 05/2024-Facepe – Transforma Mulher-PE" ;
@@ -691,7 +681,7 @@ edital:edital-centelha-08-2019 owl:sameAs edital:edital-centelha-08-2019 ;
 	facepe:ds_estrutura_selecao "fases" ;
 	a owl:Thing , facepe:Edital .
 edital:programa-inova-c-a-t owl:sameAs edital:programa-inova-c-a-t ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
+	facepe:pertence_ao_estagio edital:estagio-transversal ;
 	facepe:nm_programa_cti "Inova C.A.T." ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-pappe-15-2015 owl:sameAs edital:edital-pappe-15-2015 ;
@@ -728,7 +718,6 @@ edital:edital-redes-de-inovacao-21-2023 owl:sameAs edital:edital-redes-de-inovac
 	facepe:dt_publicacao "22 de março de 2024" ;
 	a owl:Thing , facepe:Edital .
 edital:programa-compet-competitividade-territorial owl:sameAs edital:programa-compet-competitividade-territorial ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
 	facepe:nm_programa_cti "COMPET (Competitividade Territorial)" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-locus-de-inovacao-02-2022 owl:sameAs edital:edital-locus-de-inovacao-02-2022 ;
@@ -791,29 +780,14 @@ edital:edital-desafios-gov-13-2024 owl:sameAs edital:edital-desafios-gov-13-2024
 	facepe:dt_fim_submissao "2024-09-09" ;
 	facepe:ds_estrutura_selecao "única" ;
 	a facepe:Edital , owl:Thing .
+edital:programa-inovacao-aberta-para-desafios-digitais owl:sameAs edital:programa-inovacao-aberta-para-desafios-digitais ;
+	facepe:pertence_ao_estagio edital:estagio-aceleracao ;
+	facepe:nm_programa_cti "Inovação Aberta para Desafios Digitais" ;
+	a owl:Thing , facepe:Programa_CTI .
 edital:programa-pro-startups-mulheres-que-inovam owl:sameAs edital:programa-pro-startups-mulheres-que-inovam ;
 	facepe:pertence_ao_estagio edital:estagio-operacao ;
 	facepe:nm_programa_cti "Pró-Startups Mulheres que Inovam" ;
 	a owl:Thing , facepe:Programa_CTI .
-edital:programa-compet-ame owl:sameAs edital:programa-compet-ame ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
-	facepe:nm_programa_cti "COMPET AME" ;
-	a owl:Thing , facepe:Programa_CTI .
-edital:edital-inovacao-aberta-23-2026 owl:sameAs edital:edital-inovacao-aberta-23-2026 ;
-	facepe:vinculado_a_programa edital:programa-inovacao-aberta ;
-	facepe:nr_alteracoes_cronograma 0 ;
-	facepe:nm_edital "Facepe divulga resultado final do Edital Inovação Aberta para Desafios Digitais (nº 23/2026)" ;
-	facepe:id_edital "23/2026" ;
-	facepe:dt_resultado_publicado "2026-10-29" ;
-	facepe:dt_resultado_previsto "2026-09-14" ;
-	facepe:dt_publicacao "22 de outubro de 2026" ;
-	facepe:dt_lancamento "2026-07-01" ;
-	facepe:dt_fim_submissao "2026-08-17" ;
-	facepe:ds_estrutura_selecao "única" ;
-	a facepe:Edital , owl:Thing .
-edital:estagio-a-classificar owl:sameAs edital:estagio-a-classificar ;
-	facepe:nm_estagio "A classificar" ;
-	a owl:Thing , facepe:Estagio_Maturidade .
 edital:edital-pbpg-05-2011 owl:sameAs edital:edital-pbpg-05-2011 ;
 	facepe:vinculado_a_programa edital:programa-pbpg ;
 	facepe:nm_edital "PBPG 2011.2" ;
@@ -835,12 +809,8 @@ edital:edital-pepe-11-2016 owl:sameAs edital:edital-pepe-11-2016 ;
 	facepe:id_edital "11/2016" ;
 	facepe:dt_publicacao "6 de janeiro de 2017" ;
 	a owl:Thing , facepe:Edital .
-edital:programa-sebrae-startups-ne owl:sameAs edital:programa-sebrae-startups-ne ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
-	facepe:nm_programa_cti "SEBRAE Startups NE" ;
-	a owl:Thing , facepe:Programa_CTI .
 edital:programa-cientista-arretado owl:sameAs edital:programa-cientista-arretado ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
+	facepe:pertence_ao_estagio edital:estagio-transversal ;
 	facepe:nm_programa_cti "Cientista Arretado" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-cientista-arretado-14-2024 owl:sameAs edital:edital-cientista-arretado-14-2024 ;
@@ -880,7 +850,7 @@ edital:edital-centelha-32-2025 owl:sameAs edital:edital-centelha-32-2025 ;
 	facepe:ds_estrutura_selecao "fases" ;
 	a facepe:Edital , owl:Thing .
 edital:programa-pro-startups-incubadoras owl:sameAs edital:programa-pro-startups-incubadoras ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
+	facepe:pertence_ao_estagio edital:estagio-transversal ;
 	facepe:nm_programa_cti "Pró-Startups Incubadoras" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-pepe-23-2014 owl:sameAs edital:edital-pepe-23-2014 ;
@@ -889,12 +859,7 @@ edital:edital-pepe-23-2014 owl:sameAs edital:edital-pepe-23-2014 ;
 	facepe:id_edital "23/2014" ;
 	facepe:dt_publicacao "27 de maio de 2016" ;
 	a owl:Thing , facepe:Edital .
-edital:edital-sebrae-startups-ne-13-2025 owl:sameAs edital:edital-sebrae-startups-ne-13-2025 ;
-	facepe:vinculado_a_programa edital:programa-sebrae-startups-ne ;
-	facepe:nm_edital "SEBRAE STARTUPS NE (dados do Planilhão FACEPE; sem resultado publicado)" ;
-	facepe:id_edital "13/2025" ;
-	a owl:Thing , facepe:Edital .
-<http://gic.ufrpe.br/facepe-inovacao/description/bundle/individuals> owl:versionInfo "1796052369" ;
+<http://gic.ufrpe.br/facepe-inovacao/description/bundle/individuals> owl:versionInfo "1796160707" ;
 	owl:imports <http://gic.ufrpe.br/facepe-inovacao/description/bundle> ;
 	rdfs:comment "Generated by Owl Reason 2.15.0" ;
 	a owl:Ontology .
@@ -965,7 +930,7 @@ edital:programa-compet-tracao owl:sameAs edital:programa-compet-tracao ;
 	facepe:nm_programa_cti "COMPET Tração" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:programa-redes-de-inovacao owl:sameAs edital:programa-redes-de-inovacao ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
+	facepe:pertence_ao_estagio edital:estagio-transversal ;
 	facepe:nm_programa_cti "Redes de Inovação" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-cientista-arretado-40-2024 owl:sameAs edital:edital-cientista-arretado-40-2024 ;
@@ -975,7 +940,6 @@ edital:edital-cientista-arretado-40-2024 owl:sameAs edital:edital-cientista-arre
 	facepe:dt_publicacao "22 de julho de 2026" ;
 	a owl:Thing , facepe:Edital .
 edital:programa-pappe owl:sameAs edital:programa-pappe ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
 	facepe:nm_programa_cti "PAPPE" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-ipecti-29-2025 owl:sameAs edital:edital-ipecti-29-2025 ;
@@ -1010,7 +974,6 @@ edital:edital-pepe-10-2020 owl:sameAs edital:edital-pepe-10-2020 ;
 	facepe:dt_publicacao "10 de março de 2021" ;
 	a owl:Thing , facepe:Edital .
 edital:programa-transforma-mulher-pe owl:sameAs edital:programa-transforma-mulher-pe ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
 	facepe:nm_programa_cti "Transforma Mulher-PE" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-compet-competitividade-territorial-33-2022 owl:sameAs edital:edital-compet-competitividade-territorial-33-2022 ;
@@ -1025,7 +988,6 @@ edital:edital-pbpg-12-2009 owl:sameAs edital:edital-pbpg-12-2009 ;
 	facepe:id_edital "12/2009" ;
 	a owl:Thing , facepe:Edital .
 edital:programa-locus-de-inovacao owl:sameAs edital:programa-locus-de-inovacao ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
 	facepe:nm_programa_cti "Lócus de Inovação" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-espaco-cria-19-2026 owl:sameAs edital:edital-espaco-cria-19-2026 ;
@@ -1055,6 +1017,18 @@ edital:edital-pbpg-05-2015 owl:sameAs edital:edital-pbpg-05-2015 ;
 	facepe:vinculado_a_programa edital:programa-pbpg ;
 	facepe:nm_edital "PBPG 2015.2" ;
 	facepe:id_edital "05/2015" ;
+	a owl:Thing , facepe:Edital .
+edital:edital-inovacao-aberta-para-desafios-sociais-33-2025 owl:sameAs edital:edital-inovacao-aberta-para-desafios-sociais-33-2025 ;
+	facepe:vinculado_a_programa edital:programa-inovacao-aberta-para-desafios-sociais ;
+	facepe:nr_alteracoes_cronograma 0 ;
+	facepe:nm_edital "Resultado Final do Edital nº 33/2025 – Inovação Aberta para Desafios Sociais" ;
+	facepe:id_edital "33/2025" ;
+	facepe:dt_resultado_publicado "2026-02-02" ;
+	facepe:dt_resultado_previsto "2026-01-28" ;
+	facepe:dt_publicacao "2 de fevereiro de 2026" ;
+	facepe:dt_lancamento "2025-09-22" ;
+	facepe:dt_fim_submissao "2025-12-22" ;
+	facepe:ds_estrutura_selecao "única" ;
 	a owl:Thing , facepe:Edital .
 edital:edital-pro-startups-mulheres-que-inovam-07-2026 owl:sameAs edital:edital-pro-startups-mulheres-que-inovam-07-2026 ;
 	facepe:vinculado_a_programa edital:programa-pro-startups-mulheres-que-inovam ;
@@ -1110,18 +1084,18 @@ edital:edital-tecnova-23-2024 owl:sameAs edital:edital-tecnova-23-2024 ;
 	facepe:dt_fim_submissao "2024-10-11" ;
 	facepe:ds_estrutura_selecao "única" ;
 	a owl:Thing , facepe:Edital .
-edital:edital-inovacao-aberta-33-2025 owl:sameAs edital:edital-inovacao-aberta-33-2025 ;
-	facepe:vinculado_a_programa edital:programa-inovacao-aberta ;
+edital:edital-inovacao-aberta-para-desafios-digitais-23-2026 owl:sameAs edital:edital-inovacao-aberta-para-desafios-digitais-23-2026 ;
+	facepe:vinculado_a_programa edital:programa-inovacao-aberta-para-desafios-digitais ;
 	facepe:nr_alteracoes_cronograma 0 ;
-	facepe:nm_edital "Resultado Final do Edital nº 33/2025 – Inovação Aberta para Desafios Sociais" ;
-	facepe:id_edital "33/2025" ;
-	facepe:dt_resultado_publicado "2026-02-02" ;
-	facepe:dt_resultado_previsto "2026-01-28" ;
-	facepe:dt_publicacao "2 de fevereiro de 2026" ;
-	facepe:dt_lancamento "2025-09-22" ;
-	facepe:dt_fim_submissao "2025-12-22" ;
+	facepe:nm_edital "Facepe divulga resultado final do Edital Inovação Aberta para Desafios Digitais (nº 23/2026)" ;
+	facepe:id_edital "23/2026" ;
+	facepe:dt_resultado_publicado "2026-10-29" ;
+	facepe:dt_resultado_previsto "2026-09-14" ;
+	facepe:dt_publicacao "22 de outubro de 2026" ;
+	facepe:dt_lancamento "2026-07-01" ;
+	facepe:dt_fim_submissao "2026-08-17" ;
 	facepe:ds_estrutura_selecao "única" ;
-	a facepe:Edital , owl:Thing .
+	a owl:Thing , facepe:Edital .
 edital:edital-pernambucanas-inovadoras-06-2026 owl:sameAs edital:edital-pernambucanas-inovadoras-06-2026 ;
 	facepe:vinculado_a_programa edital:programa-pernambucanas-inovadoras ;
 	facepe:nr_alteracoes_cronograma 0 ;
@@ -1156,7 +1130,6 @@ edital:edital-pernambucanas-inovadoras-04-2023 owl:sameAs edital:edital-pernambu
 	facepe:ds_estrutura_selecao "única" ;
 	a facepe:Edital , owl:Thing .
 edital:programa-bonus-tecnologico owl:sameAs edital:programa-bonus-tecnologico ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
 	facepe:nm_programa_cti "Bônus Tecnológico" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:estagio-aceleracao owl:sameAs edital:estagio-aceleracao ;
@@ -1195,6 +1168,12 @@ edital:edital-pro-startups-incubadoras-23-2022 owl:sameAs edital:edital-pro-star
 	facepe:id_edital "23/2022" ;
 	facepe:dt_publicacao "11 de outubro de 2022" ;
 	a owl:Thing , facepe:Edital .
+edital:edital-compet-mulheres-08-2024 owl:sameAs edital:edital-compet-mulheres-08-2024 ;
+	facepe:vinculado_a_programa edital:programa-compet-mulheres ;
+	facepe:nm_edital "Resultado Final do Edital nº 08/2024-Facepe – Compet AME: Acelerando Mulheres Empreendedoras" ;
+	facepe:id_edital "08/2024" ;
+	facepe:dt_publicacao "22 de julho de 2024" ;
+	a owl:Thing , facepe:Edital .
 edital:programa-tecnova owl:sameAs edital:programa-tecnova ;
 	facepe:pertence_ao_estagio edital:estagio-aceleracao ;
 	facepe:nm_programa_cti "Tecnova" ;
@@ -1205,6 +1184,9 @@ edital:edital-fronteiras-da-inovacao-11-2022 owl:sameAs edital:edital-fronteiras
 	facepe:id_edital "11/2022" ;
 	facepe:dt_publicacao "5 de agosto de 2022" ;
 	a owl:Thing , facepe:Edital .
+edital:estagio-transversal owl:sameAs edital:estagio-transversal ;
+	facepe:nm_estagio "Transversal" ;
+	a owl:Thing , facepe:Estagio_Maturidade .
 edital:edital-pbpg-20-2010 owl:sameAs edital:edital-pbpg-20-2010 ;
 	facepe:vinculado_a_programa edital:programa-pbpg ;
 	facepe:nm_edital "PBPG 2011.1" ;
@@ -1234,7 +1216,7 @@ edital:edital-espaco-cria-11-2024 owl:sameAs edital:edital-espaco-cria-11-2024 ;
 	facepe:ds_estrutura_selecao "única" ;
 	a owl:Thing , facepe:Edital .
 edital:programa-pernambucanas-inovadoras owl:sameAs edital:programa-pernambucanas-inovadoras ;
-	facepe:pertence_ao_estagio edital:estagio-operacao ;
+	facepe:pertence_ao_estagio edital:estagio-ideacao ;
 	facepe:nm_programa_cti "Pernambucanas Inovadoras" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:programa-centelha owl:sameAs edital:programa-centelha ;
@@ -1253,6 +1235,10 @@ edital:edital-compet-superior-33-2024 owl:sameAs edital:edital-compet-superior-3
 	facepe:dt_fim_submissao "2025-01-20" ;
 	facepe:ds_estrutura_selecao "única" ;
 	a owl:Thing , facepe:Edital .
+edital:programa-inovacao-aberta-para-desafios-sociais owl:sameAs edital:programa-inovacao-aberta-para-desafios-sociais ;
+	facepe:pertence_ao_estagio edital:estagio-operacao ;
+	facepe:nm_programa_cti "Inovação Aberta para Desafios Sociais" ;
+	a owl:Thing , facepe:Programa_CTI .
 edital:edital-pbpg-11-2019 owl:sameAs edital:edital-pbpg-11-2019 ;
 	facepe:vinculado_a_programa edital:programa-pbpg ;
 	facepe:nm_edital "PBPG 2019.2" ;
@@ -1265,11 +1251,10 @@ edital:edital-pepe-06-2022 owl:sameAs edital:edital-pepe-06-2022 ;
 	facepe:dt_publicacao "22 de agosto de 2022" ;
 	a owl:Thing , facepe:Edital .
 edital:programa-fronteiras-da-inovacao owl:sameAs edital:programa-fronteiras-da-inovacao ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
+	facepe:pertence_ao_estagio edital:estagio-transversal ;
 	facepe:nm_programa_cti "Fronteiras da Inovação" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:programa-pepe owl:sameAs edital:programa-pepe ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
 	facepe:nm_programa_cti "PEPE" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-pernambucanas-inovadoras-12-2025 owl:sameAs edital:edital-pernambucanas-inovadoras-12-2025 ;
@@ -1317,6 +1302,11 @@ edital:edital-pbpg-08-2010 owl:sameAs edital:edital-pbpg-08-2010 ;
 	facepe:vinculado_a_programa edital:programa-pbpg ;
 	facepe:nm_edital "PBPG 2010.2" ;
 	facepe:id_edital "08/2010" ;
+	a owl:Thing , facepe:Edital .
+edital:edital-startup-ne-13-2025 owl:sameAs edital:edital-startup-ne-13-2025 ;
+	facepe:vinculado_a_programa edital:programa-startup-ne ;
+	facepe:nm_edital "SEBRAE STARTUPS NE (dados do Planilhão FACEPE; sem resultado publicado)" ;
+	facepe:id_edital "13/2025" ;
 	a owl:Thing , facepe:Edital .
 edital:edital-tecnova-12-2014 owl:sameAs edital:edital-tecnova-12-2014 ;
 	facepe:vinculado_a_programa edital:programa-tecnova ;
@@ -1474,6 +1464,10 @@ edital:edital-pbpg-03-2006 owl:sameAs edital:edital-pbpg-03-2006 ;
 	facepe:nm_edital "BPG (Plano Nordeste)" ;
 	facepe:id_edital "03/2006" ;
 	a owl:Thing , facepe:Edital .
+edital:programa-startup-ne owl:sameAs edital:programa-startup-ne ;
+	facepe:pertence_ao_estagio edital:estagio-operacao ;
+	facepe:nm_programa_cti "Startup NE" ;
+	a owl:Thing , facepe:Programa_CTI .
 edital:edital-bonus-tecnologico-20-2022 owl:sameAs edital:edital-bonus-tecnologico-20-2022 ;
 	facepe:vinculado_a_programa edital:programa-bonus-tecnologico ;
 	facepe:nm_edital "Bônus Tecnológico – Resultado final da 4º Rodada" ;
@@ -1490,7 +1484,7 @@ edital:edital-pbpg-05-2013 owl:sameAs edital:edital-pbpg-05-2013 ;
 	facepe:id_edital "05/2013" ;
 	a owl:Thing , facepe:Edital .
 edital:programa-ipecti owl:sameAs edital:programa-ipecti ;
-	facepe:pertence_ao_estagio edital:estagio-a-classificar ;
+	facepe:pertence_ao_estagio edital:estagio-transversal ;
 	facepe:nm_programa_cti "IPECTI" ;
 	a owl:Thing , facepe:Programa_CTI .
 edital:edital-compet-solucoes-42-2025 owl:sameAs edital:edital-compet-solucoes-42-2025 ;
@@ -1548,7 +1542,7 @@ facepe:nr_alteracoes_cronograma a owl:DatatypeProperty , owl:FunctionalProperty 
 facepe:Edital rdfs:subClassOf facepe:Edital ;
 	a owl:Class .
 facepe:vl_fomento a owl:DatatypeProperty , owl:FunctionalProperty .
-<http://gic.ufrpe.br/facepe-inovacao/description/bundle/classes> owl:versionInfo "1796052368" ;
+<http://gic.ufrpe.br/facepe-inovacao/description/bundle/classes> owl:versionInfo "1796160706" ;
 	owl:imports <http://gic.ufrpe.br/facepe-inovacao/description/bundle> ;
 	rdfs:comment "Generated by Owl Reason 2.15.0" ;
 	a owl:Ontology .

@@ -1,0 +1,61 @@
+PREFIX facepe: <http://gic.ufrpe.br/facepe-inovacao/vocabulary/facepe#>
+
+# Coparticipação entre programas da esteira (01/12/2026): cada par de apoios da mesma pessoa
+# ou da mesma empresa em dois programas diferentes da esteira, com o papel em cada um e a
+# relação no tempo, sem julgar a direção. O apoio que começou primeiro é o "antes" (início da
+# vigência ou, sem ela, data de referência; no empate, a ordem alfabética do programa);
+# ?relacao diz se o seguinte começou antes do fim do primeiro ("ao mesmo tempo"), depois dele
+# ("depois") ou se o primeiro não tem data de fim ("sem data de fim"). Papéis: "coordenação"
+# (coordenou projeto), "bolsa de projeto" (recebeu bolsa BFI ou BCT, as "bolsas de projetos
+# específicos" da FACEPE, de quem trabalha num projeto ou de quem empreende) e "empresa
+# executora". Substitui o "vem de / segue para" do mapa antigo, que ordenava os programas como
+# degraus. Alimenta a coparticipação entre estágios e programas e a simultaneidade
+# (scrapper/visualizar_esteira_fluida.py).
+SELECT DISTINCT ?tipo ?participante
+       ?programaAntes ?ordemAntes ?papelAntes ?inicioAntes
+       ?programaDepois ?ordemDepois ?papelDepois ?inicioDepois ?relacao
+WHERE {
+	{
+		SELECT ?tipo ?participante ?a ?papelAntes WHERE {
+			{ ?p facepe:id_pessoa ?participante ; facepe:coordena ?a .
+			  BIND ("pessoa" AS ?tipo) BIND ("coordenação" AS ?papelAntes) }
+			UNION
+			{ ?p facepe:id_pessoa ?participante ; facepe:recebe ?a .
+			  BIND ("pessoa" AS ?tipo) BIND ("bolsa de projeto" AS ?papelAntes) }
+			UNION
+			{ ?a facepe:executado_por ?e . ?e facepe:id_organizacao ?participante .
+			  BIND ("empresa" AS ?tipo) BIND ("empresa executora" AS ?papelAntes) }
+		}
+	}
+	{
+		SELECT ?tipo ?participante ?b ?papelDepois WHERE {
+			{ ?q facepe:id_pessoa ?participante ; facepe:coordena ?b .
+			  BIND ("pessoa" AS ?tipo) BIND ("coordenação" AS ?papelDepois) }
+			UNION
+			{ ?q facepe:id_pessoa ?participante ; facepe:recebe ?b .
+			  BIND ("pessoa" AS ?tipo) BIND ("bolsa de projeto" AS ?papelDepois) }
+			UNION
+			{ ?b facepe:executado_por ?f . ?f facepe:id_organizacao ?participante .
+			  BIND ("empresa" AS ?tipo) BIND ("empresa executora" AS ?papelDepois) }
+		}
+	}
+	?a facepe:submetido_a|facepe:concedida_em ?editalA ;
+		facepe:dt_referencia ?refA .
+	?b facepe:submetido_a|facepe:concedida_em ?editalB ;
+		facepe:dt_referencia ?refB .
+	?editalA facepe:vinculado_a_programa ?progA .
+	?editalB facepe:vinculado_a_programa ?progB .
+	?progA facepe:nm_programa_cti ?programaAntes ;
+		facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemAntes .
+	?progB facepe:nm_programa_cti ?programaDepois ;
+		facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemDepois .
+	FILTER (?progA != ?progB)
+	OPTIONAL { ?a facepe:dt_inicio ?iniA }
+	OPTIONAL { ?b facepe:dt_inicio ?iniB }
+	OPTIONAL { ?a facepe:dt_fim ?fimA }
+	BIND (COALESCE(?iniA, ?refA) AS ?inicioAntes)
+	BIND (COALESCE(?iniB, ?refB) AS ?inicioDepois)
+	FILTER (?inicioAntes < ?inicioDepois || (?inicioAntes = ?inicioDepois && STR(?programaAntes) < STR(?programaDepois)))
+	BIND (IF(!BOUND(?fimA), "sem data de fim", IF(?inicioDepois < ?fimA, "ao mesmo tempo", "depois")) AS ?relacao)
+}
+ORDER BY ?tipo ?participante ?inicioAntes ?inicioDepois

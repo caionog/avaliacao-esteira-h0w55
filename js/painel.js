@@ -2,11 +2,11 @@
 // perguntas e conclusão, em abas com endereço na URL (#inicio, #graficos/<id>, #hipoteses,
 // #perguntar, #conclusao).
 import { CONSULTA_CATALOGO, CONSULTA_MODELO_CLASSES, CONSULTA_MODELO_PROPRIEDADES, CONSULTA_MODELO_RELACOES, CONSULTA_NUMEROS,
-  EXEMPLOS_SPARQL, PERGUNTAS, consultaCalendario, definirCatalogo, reconhecer } from './perguntas.js?v=6b0dc0da';
-import { ESTAGIOS, antes, depois, estagioDe, matriz, montarTrajetoria, resumir } from './analise.js?v=6b0dc0da';
-import { ATUALIZADO_EM, CAPITULOS, GRAFICOS, GRUPOS, PERGUNTAS_GESTORES, PROPOSTA } from './conteudo.js?v=6b0dc0da';
-import { dataBr, descricao, desenhar, lacunasLongas, mesAno, prepararEditais } from './calendario.js?v=6b0dc0da';
-import { SITE } from './config.js?v=6b0dc0da';
+  EXEMPLOS_SPARQL, PERGUNTAS, consultaCalendario, definirCatalogo, reconhecer } from './perguntas.js?v=6b117bcf';
+import { ESTAGIOS, antes, depois, estagioDe, matriz, montarTrajetoria, resumir } from './analise.js?v=6b117bcf';
+import { ATUALIZADO_EM, CAPITULOS, GRAFICOS, GRUPOS, PERGUNTAS_GESTORES, PROPOSTA } from './conteudo.js?v=6b117bcf';
+import { dataBr, descricao, desenhar, lacunasLongas, mesAno, prepararEditais } from './calendario.js?v=6b117bcf';
+import { SITE } from './config.js?v=6b117bcf';
 
 const $ = id => document.getElementById(id);
 // Na versão online, cada arquivo buscado leva a versão da exportação (?v=...), para o navegador não
@@ -14,10 +14,10 @@ const $ = id => document.getElementById(id);
 const versionado = url => (SITE && SITE.versao ? `${url}?v=${SITE.versao}` : url);
 // Variáveis que trazem nome de pessoa ou empresa (ou título) na consulta editada à mão.
 const VARIAVEIS_SENSIVEIS = /^(nome|nm_|titulo|nomeEmpresa|nomeCoordenador|nomePessoa)/i;
-// Rótulos de exibição: o que não é da esteira aparece como "fora da esteira" (regra de
-// 19/11/2026); a categoria da ontologia continua se chamando "A classificar".
+// Rótulos de exibição: o que não é da esteira (classificação da FACEPE, nov/2026) aparece como
+// "fora da esteira": os programas transversais e os que não estão na oferta atual.
 const NOME_ESTAGIO = { 1: 'Ideação', 2: 'Operação', 3: 'Aceleração', outro: 'Fora da esteira' };
-const rotuloEstagio = nome => (nome === 'A classificar' ? 'Fora da esteira' : nome);
+const rotuloEstagio = nome => (['Ideação', 'Operação', 'Aceleração'].includes(nome) || !nome ? nome : 'Fora da esteira');
 // Nomes curtos só para o cabeçalho da matriz (os mesmos do gráfico do estudo de caso).
 const ABREVIACAO = {
   'COMPET (Competitividade Territorial)': 'COMPET Territorial', 'Pró-Startups Operação': 'Pró-Startups Op.',
@@ -25,14 +25,14 @@ const ABREVIACAO = {
   'Transforma Mulher-PE': 'Transforma Mulher',
 };
 // Os capítulos (a narrativa, na ordem) e, depois, as abas para explorar.
-const ABAS = ['inicio', ...CAPITULOS.map(c => c.id), 'conclusao', 'graficos', 'perguntar', 'pilha'];
+const ABAS = ['inicio', ...CAPITULOS.map(c => c.id), 'conclusao', 'graficos', 'perguntar', 'pilha', 'limites'];
 // Endereços de abas que saíram em 21/11/2026, para links antigos continuarem funcionando.
 const ABAS_ANTIGAS = { achados: 'trilha', hipoteses: 'trilha', calendario: 'interrupcao', resumo: 'inicio' };
 // Na versão online, as consultas sem resposta pronta rodam no navegador, no Oxigraph (mesma versão
 // do pyoxigraph do pipeline), sobre dados/grafo-publico.ttl: vocabulário, programas e editais.
 const OXIGRAPH = 'https://cdn.jsdelivr.net/npm/oxigraph@0.5.13/web.js';
 const NOME_ABA = { inicio: 'Início', ...Object.fromEntries(CAPITULOS.map(c => [c.id, c.aba])), conclusao: 'Conclusão',
-  graficos: 'Gráficos', perguntar: 'Perguntar', pilha: 'Como funciona' };
+  graficos: 'Gráficos', perguntar: 'Perguntar', pilha: 'Como funciona', limites: 'Limites' };
 
 const estado = { catalogo: [], disponiveis: new Set(), ultimo: null, grafico: graficosPrincipais()[0], versao: {}, calendario: null,
   meta: null, pilha: false };
@@ -591,7 +591,8 @@ async function perguntar(texto) {
     const resultados = await Promise.all(consultas.map(sparql));
     const ms = resultados.reduce((s, x) => s + x.ms, 0);
     estado.ultimo = { tipo: 'pergunta', r, resultados };
-    const presumida = r.campos.origemPresumida ? ` (origem presumida: ${r.campos.origem.nome})` : '';
+    const presumida = r.pergunta.id === 'transicao-estagios' && !r.campos.origem
+      ? ' (apoio anterior em qualquer outro estágio da esteira)' : '';
     mensagem(`${r.pergunta.titulo}${presumida} · consulta respondida em ${ms} ms.`);
     renderResultado();
   } catch (erro) {
@@ -666,7 +667,7 @@ function descricaoCelula(rotulo, coluna, celula) {
 function trajetoria(edital, projetosLinhas, linhas) {
   const info = estado.catalogo.find(l => l.edital === edital) || {};
   const programa = info.programa || '';
-  const estagioEdital = info.ordem ? Number(info.ordem) : info.estagio ? 'outro' : null;
+  const estagioEdital = info.ordem ? Number(info.ordem) : estagioDe({ estagio: info.estagio, programa });
   const projetos = montarTrajetoria(edital, projetosLinhas, linhas);
   if (!projetos.length) return '<p class="contagem">O edital não tem projetos no grafo (só bolsas).</p>';
   const r = resumir(projetos);
@@ -682,7 +683,7 @@ function trajetoria(edital, projetosLinhas, linhas) {
   html += `<div class="destaques">
     <div class="destaque"><div class="valor">${passaram} de ${r.projetos}</div><div class="rotulo">projetos já tinham passado
       pela esteira (Ideação, Operação ou Aceleração)</div></div>
-    <div class="destaque"><div class="valor">${r.comAClassificar.ambos + r.comAClassificar.soEmpresa + r.comAClassificar.soCoordenador}
+    <div class="destaque"><div class="valor">${r.comForaDaEsteira.ambos + r.comForaDaEsteira.soEmpresa + r.comForaDaEsteira.soCoordenador}
       de ${r.projetos}</div><div class="rotulo">contando também programas de inovação fora da esteira</div></div>
     <div class="destaque"><div class="valor">${r.pelaMesmaEmpresa} de ${r.coordenadorComProjetoAntes}</div><div class="rotulo">coordenadores
       com projeto anterior o fizeram pela mesma empresa (${r.soPorOutraEmpresa} só por outra)</div></div>
@@ -690,10 +691,10 @@ function trajetoria(edital, projetosLinhas, linhas) {
       participação, antes ou depois · ${r.apoiadosDepois} apoiados depois</div></div>
   </div>`;
   html += tabelaSimples(['Passagem anterior', 'Pela esteira', 'Incluindo fora da esteira'], [
-    ['Pela empresa e pelo coordenador', r.esteira.ambos, r.comAClassificar.ambos],
-    ['Só pela empresa', r.esteira.soEmpresa, r.comAClassificar.soEmpresa],
-    ['Só pelo coordenador', r.esteira.soCoordenador, r.comAClassificar.soCoordenador],
-    ['Nenhuma', r.esteira.nenhum, r.comAClassificar.nenhum],
+    ['Pela empresa e pelo coordenador', r.esteira.ambos, r.comForaDaEsteira.ambos],
+    ['Só pela empresa', r.esteira.soEmpresa, r.comForaDaEsteira.soEmpresa],
+    ['Só pelo coordenador', r.esteira.soCoordenador, r.comForaDaEsteira.soCoordenador],
+    ['Nenhuma', r.esteira.nenhum, r.comForaDaEsteira.nenhum],
   ]);
   html += tabelaSimples(['Estágio do programa anterior', 'Pela empresa', 'Pelo coordenador', 'Por um ou outro'],
     r.porEstagio.map(e => [rotuloEstagio(e.nome), e.empresa, e.coordenador, e.algum]));

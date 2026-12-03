@@ -1,0 +1,45 @@
+PREFIX facepe: <http://gic.ufrpe.br/facepe-inovacao/vocabulary/facepe#>
+
+# Perfil de cada participante na esteira (01/12/2026): uma linha por pessoa ou empresa e por
+# estágio em que ela teve apoio (Ideação, Operação ou Aceleração, classificação da FACEPE de
+# nov/2026), com quantos editais e programas, a primeira e a última data de referência
+# (AAAA-MM-DD) e o papel: ?coordenacao = 1 se coordenou projeto (pessoa) ou executou projeto
+# (empresa); ?bolsa = 1 se recebeu bolsa de projeto (BFI ou BCT, as "bolsas de projetos
+# específicos" da FACEPE, de quem trabalha num projeto ou de quem empreende). A esteira não é tratada como escada: um participante pode ter apoio
+# em vários estágios, em qualquer ordem. Alimenta o perfil de fluidez e o alcance da esteira
+# (scrapper/visualizar_esteira_fluida.py). Programas transversais e fora da oferta atual não
+# têm nr_ordem_estagio e ficam de fora pelo próprio padrão da consulta.
+SELECT ?tipo ?participante ?estagio ?ordemEstagio
+       (COUNT(DISTINCT ?editalInd) AS ?editais) (COUNT(DISTINCT ?programa) AS ?programas)
+       (MIN(?data) AS ?primeiraData) (MAX(?data) AS ?ultimaData)
+       (MAX(?coordenou) AS ?coordenacao) (MAX(?bolsista) AS ?bolsa)
+WHERE {
+	?estagioInd facepe:nr_ordem_estagio ?ordemEstagio ;
+		facepe:nm_estagio ?estagio .
+	?programaInd facepe:pertence_ao_estagio ?estagioInd ;
+		facepe:nm_programa_cti ?programa .
+	?editalInd facepe:vinculado_a_programa ?programaInd .
+	{ ?processo facepe:submetido_a ?editalInd } UNION { ?processo facepe:concedida_em ?editalInd }
+	?processo facepe:dt_referencia ?data .
+	{
+		?pessoa facepe:coordena ?processo ;
+			facepe:id_pessoa ?participante .
+		BIND ("pessoa" AS ?tipo)
+		BIND (1 AS ?coordenou)
+		BIND (0 AS ?bolsista)
+	} UNION {
+		?pessoa facepe:recebe ?processo ;
+			facepe:id_pessoa ?participante .
+		BIND ("pessoa" AS ?tipo)
+		BIND (0 AS ?coordenou)
+		BIND (1 AS ?bolsista)
+	} UNION {
+		?processo facepe:executado_por ?empresa .
+		?empresa facepe:id_organizacao ?participante .
+		BIND ("empresa" AS ?tipo)
+		BIND (1 AS ?coordenou)
+		BIND (0 AS ?bolsista)
+	}
+}
+GROUP BY ?tipo ?participante ?estagio ?ordemEstagio
+ORDER BY ?tipo ?participante ?ordemEstagio

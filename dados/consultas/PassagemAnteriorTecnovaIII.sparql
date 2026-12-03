@@ -5,13 +5,14 @@ PREFIX facepe: <http://gic.ufrpe.br/facepe-inovacao/vocabulary/facepe#>
 # Uma linha por projeto; ?inicio é a data de referência do projeto (início da vigência).
 # Colunas booleanas, sempre num outro edital e com data de referência anterior a ?inicio:
 #   ?empresaEsteira     a empresa executou um projeto num programa de Ideação, Operação ou
-#                       Aceleração (estágios 1 a 3 do pôster da FACEPE);
-#   ?empresaOutro       a empresa executou um projeto num programa "A classificar";
+#                       Aceleração (estágios 1 a 3, classificação da FACEPE de nov/2026);
+#   ?empresaOutro       a empresa executou um projeto num programa de inovação fora da
+#                       esteira (transversal ou programa que não está na oferta atual);
 #   ?coordEsteira       o coordenador coordenou um projeto ou recebeu uma bolsa num
 #                       programa dos estágios 1 a 3;
-#   ?coordOutro         o mesmo, num programa "A classificar";
+#   ?coordOutro         o mesmo, num programa de inovação fora da esteira;
 #   ?coordMesmaEmpresa  o coordenador já tinha coordenado um projeto da mesma empresa.
-# Bolsas de pós-graduação (PBPG, sem estágio) e orientações não contam aqui.
+# Bolsas de pós-graduação (modalidade IBPG) e orientações não contam aqui.
 SELECT ?projeto ?empresa ?coordenador ?nomeEmpresa ?nomeCoordenador ?inicio
        ?empresaEsteira ?empresaOutro ?coordEsteira ?coordOutro ?coordMesmaEmpresa
 WHERE {
@@ -41,8 +42,7 @@ WHERE {
 		?projeto2 facepe:executado_por ?empresaInd ;
 			facepe:dt_referencia ?d2 ;
 			facepe:submetido_a ?edital2 .
-		?edital2 facepe:vinculado_a_programa/facepe:pertence_ao_estagio ?estagio2 .
-		FILTER NOT EXISTS { ?estagio2 facepe:nr_ordem_estagio ?ordem2 }
+		FILTER NOT EXISTS { ?edital2 facepe:vinculado_a_programa/facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordem2 }
 		FILTER (?edital2 != ?editalTecnova && ?d2 < ?inicio)
 	} AS ?empresaOutro)
 	BIND (BOUND(?coordenador) && EXISTS {
@@ -60,8 +60,8 @@ WHERE {
 		UNION
 		{ ?pessoa4 facepe:recebe ?processo4 . ?processo4 facepe:concedida_em ?edital4 }
 		?processo4 facepe:dt_referencia ?d4 .
-		?edital4 facepe:vinculado_a_programa/facepe:pertence_ao_estagio ?estagio4 .
-		FILTER NOT EXISTS { ?estagio4 facepe:nr_ordem_estagio ?ordem4 }
+		FILTER NOT EXISTS { ?edital4 facepe:vinculado_a_programa/facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordem4 }
+		FILTER NOT EXISTS { ?processo4 facepe:cd_modalidade "IBPG" }
 		FILTER (?edital4 != ?editalTecnova && ?d4 < ?inicio)
 	} AS ?coordOutro)
 	BIND (BOUND(?coordenador) && BOUND(?empresaInd) && EXISTS {

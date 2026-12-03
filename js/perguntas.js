@@ -146,15 +146,17 @@ ORDER BY ?propriedade`,
   {
     titulo: 'Programas fora da esteira',
     consulta: `${PREFIXO}
-# Programas da base que não estão nas três colunas do pôster (sem ordem de estágio)
-SELECT ?programa (COUNT(?ed) AS ?editais)
+# Programas da base fora da esteira (classificação da FACEPE, nov/2026): os transversais
+# e, sem estágio, os que não estão na oferta atual e o de pós-graduação (PBPG)
+SELECT ?programa ?estagio (COUNT(?ed) AS ?editais)
 WHERE {
   ?prog facepe:nm_programa_cti ?programa .
   FILTER NOT EXISTS { ?prog facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordem }
+  OPTIONAL { ?prog facepe:pertence_ao_estagio/facepe:nm_estagio ?estagio }
   OPTIONAL { ?ed facepe:vinculado_a_programa ?prog }
 }
-GROUP BY ?programa
-ORDER BY DESC(?editais) ?programa`,
+GROUP BY ?programa ?estagio
+ORDER BY DESC(?estagio) DESC(?editais) ?programa`,
   },
   {
     titulo: 'As relações do modelo',
@@ -448,8 +450,15 @@ WHERE {
   OPTIONAL { ?processo facepe:dt_referencia ?data }
 }`,
 
-  transicao: (entidade, origem, destino) => entidade === 'empresa' ? `${PREFIXO}
-# Empresas que executaram projeto num programa do estágio ${origem} e, depois, do estágio ${destino}
+  // Apoio num estágio e, depois, em outro (01/12/2026): só a ordem no tempo, em qualquer direção,
+  // sem supor que a esteira seja percorrida em degraus. Sem `origem`, vale qualquer outro estágio.
+  transicao: (entidade, origem, destino) => {
+    const estagioX = origem ? `facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ${origem} .`
+      : `facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemX .\n  FILTER (?ordemX != ${destino})`;
+    const titulo = origem ? `do estágio ${origem}` : `de outro estágio da esteira (não o ${destino})`;
+    return entidade === 'empresa' ? `${PREFIXO}
+# Empresas que executaram projeto num programa ${titulo} e, depois, num programa do
+# estágio ${destino} (ordem no tempo, em qualquer direção da esteira)
 SELECT ?id (SAMPLE(?nomeEmpresa) AS ?nome)
        (MIN(?dx) AS ?primeiraOrigem) (MIN(?dy) AS ?primeiraDestino)
        (GROUP_CONCAT(DISTINCT ?px; separator=", ") AS ?programasOrigem)
@@ -457,7 +466,7 @@ SELECT ?id (SAMPLE(?nomeEmpresa) AS ?nome)
 WHERE {
   ?x facepe:executado_por ?empresa ; facepe:submetido_a ?ex ; facepe:dt_referencia ?dx .
   ?ex facepe:vinculado_a_programa ?prx .
-  ?prx facepe:nm_programa_cti ?px ; facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ${origem} .
+  ?prx facepe:nm_programa_cti ?px ; ${estagioX}
   ?y facepe:executado_por ?empresa ; facepe:submetido_a ?ey ; facepe:dt_referencia ?dy .
   ?ey facepe:vinculado_a_programa ?pry .
   ?pry facepe:nm_programa_cti ?py ; facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ${destino} .
@@ -466,8 +475,8 @@ WHERE {
 }
 GROUP BY ?id
 ORDER BY ?primeiraDestino ?id` : `${PREFIXO}
-# Pessoas que coordenaram projeto ou receberam bolsa num programa do estágio ${origem}
-# e, depois, do estágio ${destino}
+# Pessoas que coordenaram projeto ou receberam bolsa num programa ${titulo}
+# e, depois, num programa do estágio ${destino} (ordem no tempo, em qualquer direção da esteira)
 SELECT ?id (SAMPLE(?nomePessoa) AS ?nome)
        (MIN(?dx) AS ?primeiraOrigem) (MIN(?dy) AS ?primeiraDestino)
        (GROUP_CONCAT(DISTINCT ?px; separator=", ") AS ?programasOrigem)
@@ -477,7 +486,7 @@ WHERE {
      facepe:coordena|facepe:recebe ?x .
   ?x facepe:submetido_a|facepe:concedida_em ?ex ; facepe:dt_referencia ?dx .
   ?ex facepe:vinculado_a_programa ?prx .
-  ?prx facepe:nm_programa_cti ?px ; facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ${origem} .
+  ?prx facepe:nm_programa_cti ?px ; ${estagioX}
   ?b facepe:id_pessoa ?id ;
      facepe:coordena|facepe:recebe ?y .
   ?y facepe:submetido_a|facepe:concedida_em ?ey ; facepe:dt_referencia ?dy .
@@ -486,7 +495,71 @@ WHERE {
   FILTER (?dx < ?dy)
 }
 GROUP BY ?id
-ORDER BY ?primeiraDestino ?id`,
+ORDER BY ?primeiraDestino ?id`;
+  },
+
+  // Apoios de dois programas diferentes da esteira ao mesmo tempo (01/12/2026): o segundo começou
+  // antes do fim do primeiro. Mesma regra da consulta CoparticipacaoProgramas.sparql (início da
+  // vigência ou, sem ela, data de referência); só os processos do extrato têm data de fim.
+  simultaneos: entidade => {
+    const [papelA, papelB, nome] = entidade === 'empresa'
+      ? ['?a facepe:executado_por ?e . BIND ("empresa executora" AS ?papelA)',
+        '?b facepe:executado_por ?e . BIND ("empresa executora" AS ?papelB)',
+        '?e facepe:id_organizacao ?id ; facepe:nm_organizacao ?nome .']
+      : ['{ ?p facepe:coordena ?a . BIND ("coordenação" AS ?papelA) }\n  UNION { ?p facepe:recebe ?a . BIND ("bolsa de projeto" AS ?papelA) }',
+        '{ ?q facepe:coordena ?b . BIND ("coordenação" AS ?papelB) }\n  UNION { ?q facepe:recebe ?b . BIND ("bolsa de projeto" AS ?papelB) }',
+        '?p facepe:id_pessoa ?id ; facepe:nm_pessoa ?nome .\n  ?q facepe:id_pessoa ?id .'];
+    return `${PREFIXO}
+# ${entidade === 'empresa' ? 'Empresas' : 'Pessoas'} com apoios de dois programas diferentes da esteira ao mesmo tempo:
+# o segundo apoio começou antes do fim do primeiro
+SELECT DISTINCT ?id ?nome ?programaA ?papelA ?inicioA ?fimA ?programaB ?papelB ?inicioB
+WHERE {
+  ?a facepe:dt_fim ?fimA ; facepe:dt_referencia ?refA ;
+     facepe:submetido_a|facepe:concedida_em ?edA .
+  ?edA facepe:vinculado_a_programa ?progA .
+  ?progA facepe:nm_programa_cti ?programaA ; facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemA .
+  OPTIONAL { ?a facepe:dt_inicio ?iniA }
+  BIND (COALESCE(?iniA, ?refA) AS ?inicioA)
+  ${papelA}
+  ${nome}
+  ${papelB}
+  ?b facepe:dt_referencia ?refB ; facepe:submetido_a|facepe:concedida_em ?edB .
+  ?edB facepe:vinculado_a_programa ?progB .
+  ?progB facepe:nm_programa_cti ?programaB ; facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemB .
+  FILTER (?progA != ?progB)
+  OPTIONAL { ?b facepe:dt_inicio ?iniB }
+  BIND (COALESCE(?iniB, ?refB) AS ?inicioB)
+  FILTER ((?inicioA < ?inicioB || (?inicioA = ?inicioB && STR(?programaA) < STR(?programaB))) && ?inicioB < ?fimA)
+}
+ORDER BY ?inicioA ?id ?inicioB`;
+  },
+
+  // De bolsista a coordenador (01/12/2026): a consulta BolsistaDepoisCoordenador.sparql, uma
+  // linha por pessoa.
+  bolsistaCoordenador: () => `${PREFIXO}
+# Pessoas que receberam bolsa de projeto (BFI ou BCT) num programa da esteira e, depois,
+# coordenaram projeto num programa da esteira
+SELECT ?id (SAMPLE(?nomePessoa) AS ?nome)
+       (MIN(?dataBolsa) AS ?primeiraBolsa)
+       (GROUP_CONCAT(DISTINCT ?programaBolsa; separator=", ") AS ?programasBolsa)
+       (MIN(?dataProjeto) AS ?primeiroProjeto)
+       (GROUP_CONCAT(DISTINCT ?programaProjeto; separator=", ") AS ?programasProjeto)
+WHERE {
+  ?pessoa facepe:id_pessoa ?id ; facepe:nm_pessoa ?nomePessoa ;
+      facepe:recebe ?bolsa ; facepe:coordena ?projeto .
+  ?bolsa facepe:cd_modalidade ?modalidade ; facepe:dt_referencia ?dataBolsa ;
+      facepe:concedida_em/facepe:vinculado_a_programa ?progBolsa .
+  FILTER (?modalidade IN ("BFI", "BCT"))
+  ?progBolsa facepe:nm_programa_cti ?programaBolsa ;
+      facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemBolsa .
+  ?projeto facepe:dt_referencia ?dataProjeto ;
+      facepe:submetido_a/facepe:vinculado_a_programa ?progProjeto .
+  ?progProjeto facepe:nm_programa_cti ?programaProjeto ;
+      facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?ordemProjeto .
+  FILTER (?dataBolsa < ?dataProjeto)
+}
+GROUP BY ?id
+ORDER BY ?primeiroProjeto ?id`,
 
   apoioAnterior: edital => `${PREFIXO}
 # Beneficiários do edital (coordenadores e bolsistas) que já tinham sido beneficiários
@@ -539,16 +612,30 @@ GROUP BY ?id
 HAVING (COUNT(DISTINCT ?editalInd) > 1)
 ORDER BY DESC(?editais) ?id`,
 
-  programasDoEstagio: ordem => `${PREFIXO}
+  // Programas de um estágio da esteira; sem ordem, os transversais (estágio sem ordem); com
+  // `fora`, todos os programas fora da esteira (transversais e, sem estágio, os que não estão na
+  // oferta atual e a pós-graduação), com o estágio de cada um.
+  programasDoEstagio: (ordem, fora = false) => fora ? `${PREFIXO}
+# Programas fora da esteira (classificação da FACEPE, nov/2026) e número de editais de cada um
+SELECT ?programa ?estagio (COUNT(DISTINCT ?ed) AS ?editais)
+WHERE {
+  ?prog facepe:nm_programa_cti ?programa .
+  FILTER NOT EXISTS { ?prog facepe:pertence_ao_estagio/facepe:nr_ordem_estagio ?o }
+  OPTIONAL { ?prog facepe:pertence_ao_estagio/facepe:nm_estagio ?estagio }
+  OPTIONAL { ?ed facepe:vinculado_a_programa ?prog }
+}
+GROUP BY ?programa ?estagio
+ORDER BY DESC(?estagio) DESC(?editais) ?programa` : `${PREFIXO}
 # Programas do estágio e número de editais de cada um
-SELECT ?programa (COUNT(DISTINCT ?ed) AS ?editais)
+SELECT ?programa ?estagio (COUNT(DISTINCT ?ed) AS ?editais)
 WHERE {
   ?prog facepe:nm_programa_cti ?programa ; facepe:pertence_ao_estagio ?est .
+  ?est facepe:nm_estagio ?estagio .
   ${ordem ? `?est facepe:nr_ordem_estagio ${ordem} .`
     : 'FILTER NOT EXISTS { ?est facepe:nr_ordem_estagio ?o }'}
   OPTIONAL { ?ed facepe:vinculado_a_programa ?prog }
 }
-GROUP BY ?programa
+GROUP BY ?programa ?estagio
 ORDER BY DESC(?editais) ?programa`,
 
   editaisDoPrograma: programas => `${PREFIXO}
@@ -623,9 +710,22 @@ LIMIT 100`,
 
 const COLUNAS_TRANSICAO = [
   { v: 'id', rotulo: 'Identificador' }, { v: 'nome', rotulo: 'Nome', sensivel: true },
-  { v: 'primeiraOrigem', rotulo: 'Primeira vez no estágio de origem' },
-  { v: 'primeiraDestino', rotulo: 'Primeira vez no estágio de destino' },
-  { v: 'programasOrigem', rotulo: 'Programas de origem' }, { v: 'programasDestino', rotulo: 'Programas de destino' },
+  { v: 'primeiraOrigem', rotulo: 'Primeiro apoio no estágio de antes' },
+  { v: 'primeiraDestino', rotulo: 'Primeiro apoio no estágio de depois' },
+  { v: 'programasOrigem', rotulo: 'Programas do estágio de antes' },
+  { v: 'programasDestino', rotulo: 'Programas do estágio de depois' },
+];
+const COLUNAS_SIMULTANEOS = [
+  { v: 'id', rotulo: 'Identificador' }, { v: 'nome', rotulo: 'Nome', sensivel: true },
+  { v: 'programaA', rotulo: 'Primeiro programa' }, { v: 'papelA', rotulo: 'Papel' },
+  { v: 'inicioA', rotulo: 'Início' }, { v: 'fimA', rotulo: 'Fim' },
+  { v: 'programaB', rotulo: 'Segundo programa' }, { v: 'papelB', rotulo: 'Papel' }, { v: 'inicioB', rotulo: 'Início' },
+];
+const COLUNAS_BOLSISTA_COORDENADOR = [
+  { v: 'id', rotulo: 'Identificador' }, { v: 'nome', rotulo: 'Nome', sensivel: true },
+  { v: 'primeiraBolsa', rotulo: 'Primeira bolsa' }, { v: 'programasBolsa', rotulo: 'Programas da bolsa' },
+  { v: 'primeiroProjeto', rotulo: 'Primeiro projeto coordenado depois' },
+  { v: 'programasProjeto', rotulo: 'Programas do projeto' },
 ];
 const COLUNAS_MULTIPLOS = [
   { v: 'id', rotulo: 'Identificador' }, { v: 'nome', rotulo: 'Nome', sensivel: true },
@@ -744,6 +844,31 @@ export const PERGUNTAS = [
       { v: 'naoObservado', rotulo: 'Sem data de fim (quase todos só nos PDFs)' },
     ],
   },
+  // A esteira fluida (01/12/2026): antes da trajetória, que casa com qualquer texto que cite um
+  // edital ou um programa e "depois"; estas exigem palavras próprias.
+  {
+    id: 'apoios-simultaneos',
+    titulo: 'Apoios de dois programas ao mesmo tempo',
+    exemplos: ['quem teve apoio de dois programas ao mesmo tempo?', 'empresas com apoios simultâneos'],
+    reconhecer(q, qn) {
+      if (!algum(qn, ['ao mesmo tempo', 'simultane', 'em paralelo', 'concomitant'])) return null;
+      return { entidades: acharEntidades(qn) };
+    },
+    consultas: c => c.entidades.map(e => C.simultaneos(e)),
+    rotulos: c => c.entidades.map(e => (e === 'empresa' ? 'Empresas' : 'Pessoas')),
+    colunas: COLUNAS_SIMULTANEOS,
+  },
+  {
+    id: 'bolsista-coordenador',
+    titulo: 'Quem recebeu bolsa de projeto e depois coordenou projeto',
+    exemplos: ['quem recebeu bolsa e depois coordenou projeto?', 'bolsistas que viraram coordenadores'],
+    reconhecer(q, qn) {
+      return algum(qn, [' bolsa', ' bolsista']) && algum(qn, ['coorden'])
+        && algum(qn, ['depois', 'virou', 'viraram', 'tornou', 'tornaram', 'passou a', 'passaram a']) ? {} : null;
+    },
+    consultas: () => [C.bolsistaCoordenador()],
+    colunas: COLUNAS_BOLSISTA_COORDENADOR,
+  },
   {
     id: 'trajetoria-edital',
     titulo: 'Os projetos de um edital passaram antes pela esteira?',
@@ -762,39 +887,49 @@ export const PERGUNTAS = [
     apresentacao: 'trajetoria',
   },
   {
+    // 01/12/2026: a ordem no tempo entre dois estágios, em qualquer direção (a esteira é
+    // percorrida de forma fluida). Com um estágio só ("quem chegou à Aceleração?"), o apoio
+    // anterior pode ser de qualquer outro estágio, e não só do anterior no desenho.
     id: 'transicao-estagios',
-    titulo: 'Quem passou de um estágio para o seguinte',
-    exemplos: ['quem passou da Operação para a Aceleração?', 'pessoas que passaram da Ideação para a Operação'],
+    titulo: 'Quem teve apoio num estágio e, depois, em outro',
+    exemplos: ['quem teve apoio na Operação e depois na Aceleração?', 'pessoas com apoio na Aceleração e depois na Operação',
+      'quem chegou à Aceleração?'],
     reconhecer(q, qn) {
       const estagios = acharEstagios(q, acharProgramas(q));
       const verbo = algum(qn, ['passou', 'passaram', 'chegou', 'chegaram', 'vieram', 'veio', 'transic', ' para a ',
-        ' para o ', ' ate ']);
+        ' para o ', ' ate ', 'depois', ' antes ']);
       if (estagios.length >= 2 && verbo) {
-        return { origem: estagios[0], destino: estagios[1], entidades: acharEntidades(qn) };
+        // "...na Aceleração depois de ter passado pela Operação": a ordem do texto se inverte.
+        const invertida = /depois d[eao]/.test(qn) && qn.indexOf('depois d') < qn.indexOf(estagios[1].chave)
+          && qn.indexOf('depois d') > qn.indexOf(estagios[0].chave);
+        const [origem, destino] = invertida ? [estagios[1], estagios[0]] : [estagios[0], estagios[1]];
+        return { origem, destino, entidades: acharEntidades(qn) };
       }
-      if (estagios.length === 1 && estagios[0].ordem > 1 && algum(qn, ['passou', 'passaram', 'chegou', 'chegaram', 'vieram'])) {
-        const destino = estagios[0];
-        return { origem: ESTAGIOS[destino.ordem - 2], destino, entidades: acharEntidades(qn), origemPresumida: true };
+      if (estagios.length === 1 && algum(qn, ['passou', 'passaram', 'chegou', 'chegaram', 'vieram', 'veio'])) {
+        return { origem: null, destino: estagios[0], entidades: acharEntidades(qn) };
       }
       return null;
     },
-    consultas: c => c.entidades.map(e => C.transicao(e, c.origem.ordem, c.destino.ordem)),
-    rotulos: c => c.entidades.map(e => `${e === 'empresa' ? 'Empresas' : 'Pessoas'}: ${c.origem.nome} → ${c.destino.nome}`),
+    consultas: c => c.entidades.map(e => C.transicao(e, c.origem ? c.origem.ordem : null, c.destino.ordem)),
+    rotulos: c => c.entidades.map(e => `${e === 'empresa' ? 'Empresas' : 'Pessoas'}: apoio `
+      + `${c.origem ? `na ${c.origem.nome}` : 'em outro estágio'} e, depois, na ${c.destino.nome}`),
     colunas: COLUNAS_TRANSICAO,
   },
   {
     id: 'programas-do-estagio',
     publica: true, // só programas, editais e calendário: funciona na versão online
     titulo: 'Programas de um estágio',
-    exemplos: ['quais programas são de Operação?'],
+    exemplos: ['quais programas são de Operação?', 'programas transversais', 'programas fora da esteira'],
     reconhecer(q, qn) {
       if (!algum(qn, ['programa'])) return null;
-      if (contem(qn, 'a classificar')) return { ordem: null, estagio: 'A classificar' };
+      if (algum(qn, ['fora da esteira', 'fora da oferta', 'antigos'])) return { ordem: null, estagio: 'Fora da esteira', fora: true };
+      if (algum(qn, ['transversa'])) return { ordem: null, estagio: 'Transversal' };
       const estagios = acharEstagios(q, acharProgramas(q));
       return estagios.length === 1 ? { ordem: estagios[0].ordem, estagio: estagios[0].nome } : null;
     },
-    consultas: c => [C.programasDoEstagio(c.ordem)],
-    colunas: [{ v: 'programa', rotulo: 'Programa' }, { v: 'editais', rotulo: 'Editais no grafo' }],
+    consultas: c => [C.programasDoEstagio(c.ordem, c.fora)],
+    colunas: [{ v: 'programa', rotulo: 'Programa' }, { v: 'estagio', rotulo: 'Estágio' },
+      { v: 'editais', rotulo: 'Editais no grafo' }],
   },
   {
     id: 'editais-do-programa',

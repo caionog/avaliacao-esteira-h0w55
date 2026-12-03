@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Painel da Trilha de Programas de Empreendedorismo Inovador de Pernambuco</title>
-  <link rel="stylesheet" href="estilo.css?v=6b0dc0da">
+  <link rel="stylesheet" href="estilo.css?v=6b117bcf">
 </head>
 <body>
 <header class="topo">
@@ -23,15 +23,16 @@
   </div>
   <nav class="abas" aria-label="Seções do painel">
     <a href="#inicio" data-aba="inicio"><span class="num">1</span>Início</a>
-    <a href="#trilha" data-aba="trilha"><span class="num">2</span>A trilha existe?</a>
-    <a href="#circulacao" data-aba="circulacao"><span class="num">3</span>Como se circula</a>
-    <a href="#interrupcao" data-aba="interrupcao"><span class="num">4</span>Onde se interrompe</a>
+    <a href="#trilha" data-aba="trilha"><span class="num">2</span>Quem chega já teve apoio?</a>
+    <a href="#circulacao" data-aba="circulacao"><span class="num">3</span>Como se percorre</a>
+    <a href="#interrupcao" data-aba="interrupcao"><span class="num">4</span>Onde a oferta falhou</a>
     <a href="#proposta" data-aba="proposta"><span class="num">5</span>O que propomos</a>
     <a href="#conclusao" data-aba="conclusao"><span class="num">6</span>Conclusão</a>
     <span class="abas-sep" aria-hidden="true">Explorar</span>
     <a href="#graficos" data-aba="graficos">Gráficos</a>
     <a href="#perguntar" data-aba="perguntar">Perguntar</a>
     <a href="#pilha" data-aba="pilha">Como funciona</a>
+    <a href="#limites" data-aba="limites">Limites</a>
   </nav>
 </header>
 
@@ -40,14 +41,15 @@
   <section id="aba-inicio" class="aba" aria-labelledby="t-inicio">
     <div class="abertura">
       <div class="capitulo-numero">Capítulo 1 de 6</div>
-      <h2 id="t-inicio">A esteira de inovação da SECTI-PE/FACEPE funciona como trilha?</h2>
+      <h2 id="t-inicio">Como a esteira de inovação da SECTI-PE/FACEPE é percorrida?</h2>
       <p class="lead">A SECTI-PE/FACEPE organiza os seus programas de fomento ao empreendedorismo inovador numa
-        <strong>esteira</strong> de três estágios, <span class="est-texto est-1-texto">Ideação</span>,
-        <span class="est-texto est-2-texto">Operação</span> e <span class="est-texto est-3-texto">Aceleração</span>,
-        pensada como uma trilha: quem começa num programa de Ideação seguiria para a Operação e chegaria à Aceleração.
-        Este trabalho de conclusão de curso (Ciência da Computação, UFRPE) usa os dados da própria FACEPE para
-        verificar se isso acontece: as pessoas e as empresas que chegam aos programas mais avançados passaram antes
-        pelos programas dos estágios anteriores?</p>
+        <strong>esteira</strong> de três estágios de maturidade, <span class="est-texto est-1-texto">Ideação</span>,
+        <span class="est-texto est-2-texto">Operação</span> e <span class="est-texto est-3-texto">Aceleração</span>.
+        A esteira não é uma escada: pessoas e empresas podem entrar por qualquer estágio, combinar programas, voltar a
+        eles e mudar de papel (de bolsista a coordenador, por exemplo). Este trabalho de conclusão de curso (Ciência da
+        Computação, UFRPE) usa os dados da própria FACEPE para ver como isso acontece na prática: quem chega aos
+        estágios avançados já tinha recebido apoio da esteira? Como os programas se combinam? Onde a oferta de editais
+        falhou?</p>
     </div>
 
     <div class="tres-colunas">
@@ -55,34 +57,40 @@
         <h4>Por que este trabalho existe</h4>
         <p>O AgilFAP, o sistema de gestão da FACEPE, registra cada processo dentro do seu edital. Ele acompanha bem cada
           programa, mas não mostra a trajetória de quem passa por vários. Para isso é preciso juntar os registros de
-          todos os editais e ligá-los pelas pessoas e pelas empresas. Sem essa visão, não dá para saber se a esteira
-          cumpre o papel de trilha, nem onde ela se interrompe.</p>
+          todos os editais e ligá-los pelas pessoas e pelas empresas. Sem essa visão, não dá para saber como a esteira é
+          percorrida, nem onde faltou oportunidade.</p>
       </div>
       <div class="cartao-texto">
         <h4>O que ele faz</h4>
         <p>Junta o extrato do AgilFAP e os resultados publicados no site da FACEPE num único modelo de dados (uma
           ontologia), em que editais, programas, processos, pessoas e empresas estão ligados. Sobre esse modelo,
-          consultas respondem a perguntas sobre a trilha: quem passou de um estágio a outro, quanto tempo levou e onde
-          a trilha para.</p>
+          consultas respondem a perguntas sobre a esteira: quem já tinha apoio antes de chegar a um estágio, que
+          programas são usados juntos, quem passou de bolsista a coordenador e quando faltou edital.</p>
       </div>
       <div class="cartao-texto">
         <h4>O que ele propõe</h4>
         <p>Evidências sobre a esteira, contadas nos <a href="#trilha">capítulos seguintes</a>; uma
-          <a href="#proposta">proposta de calendário</a> de editais, para que quem termina um estágio encontre logo o
-          edital do seguinte; e este painel, para que os gestores da SECTI-PE/FACEPE confiram os resultados e respondam às
-          perguntas que só eles sabem responder.</p>
+          <a href="#proposta">proposta de calendário</a> de editais, para que quem termina um programa encontre logo uma
+          oportunidade no estágio seguinte; e este painel, para que os gestores da SECTI-PE/FACEPE confiram os resultados
+          e respondam às perguntas que só eles sabem responder. O que os dados não mostram está na aba
+          <a href="#limites">Limites</a>.</p>
       </div>
     </div>
 
-    <h3>Os 18 programas da esteira</h3>
-    <p class="nota">Os programas das três colunas do pôster "Iniciativas em Inovação" da FACEPE, com o papel de cada
-      um (resumido do anúncio oficial do edital), o público, os dados na base e de onde vêm e para onde vão as pessoas
-      apoiadas por mais de um programa. Os demais programas continuam na base, mas ficam fora das análises. Clique na
-      imagem para ampliar.</p>
+    <h3>Os 20 programas da esteira</h3>
+    <p class="nota">A classificação é a da própria FACEPE (apresentação da Diretoria de Inovação, nov/2026): 20 programas
+      em três estágios, com a Operação dividida em validação e soluções para desafios. Para cada programa, o papel
+      (resumido da apresentação), o público e os dados na base. O mapa não liga os programas por setas, porque eles não
+      são degraus: como pessoas e empresas os combinam está no capítulo <a href="#circulacao">Como se percorre</a>. Os
+      programas transversais (na faixa de baixo) e os que não estão na oferta atual (PAPPE, PEPE, Bônus Tecnológico,
+      Transforma Mulher, COMPET de Competitividade Territorial e Lócus de Inovação) continuam na base, mas ficam fora
+      das análises; o COMPET AME (2024) conta como edital anterior do COMPET Mulheres. Clique na imagem para
+      ampliar.</p>
     <figure class="figura mapa-esteira">
       <button type="button" class="imagem-botao" data-ampliar aria-label="Ampliar o mapa da esteira">
-        <img src="dados/graficos/mapa_esteira.png?v=6b0dc0da" alt="Mapa da esteira: os 18 programas em três colunas (Ideação,
-          Operação e Aceleração), cada um com logotipo, papel, público, dados e fluxos de pessoas"></button>
+        <img src="dados/graficos/mapa_esteira.png?v=6b117bcf" alt="Mapa da esteira: os 20 programas em três estágios (Ideação,
+          Operação e Aceleração), cada um com logotipo, papel, público e dados, e a faixa dos programas
+          transversais"></button>
     </figure>
 
     <h3>De onde vêm os dados</h3>
@@ -109,7 +117,7 @@
     <h3>O caminho deste painel</h3>
     <p class="nota">Cada aba numerada responde a uma pergunta que nasce da anterior, até a proposta e a conclusão.</p>
     <ol class="roteiro" id="roteiro"></ol>
-    <a class="botao-proximo" href="#trilha">Começar: A trilha existe? →</a>
+    <a class="botao-proximo" href="#trilha">Começar: Quem chega já teve apoio? →</a>
 
     <h3>Para explorar</h3>
     <ul class="guia">
@@ -122,6 +130,8 @@
         calendário).</li>
       <li><a href="#pilha"><strong>Como funciona</strong></a>: da fonte ao gráfico — a ontologia, o modelo e as
         consultas SPARQL de onde sai cada gráfico.</li>
+      <li><a href="#limites"><strong>Limites</strong></a>: o que os dados não mostram, como isso afeta cada número e o
+        que fica para trabalhos futuros.</li>
       <li data-so-site data-com-formulario hidden><strong>Avaliar o painel</strong> (botão no alto): abre um formulário curto para
         você avaliar a utilidade, a relevância, a clareza, a confiabilidade e a completude das informações e sugerir
         informações e hipóteses.</li>
@@ -130,11 +140,18 @@
     <details class="glossario">
       <summary>Definições usadas no painel</summary>
       <dl>
-        <dt>Esteira</dt><dd>Os 18 programas das três colunas do pôster da FACEPE (Ideação, Operação, Aceleração).</dd>
-        <dt>Participação</dt><dd>Coordenar um projeto ou receber uma bolsa: no extrato, processo com ao menos um
+        <dt>Esteira</dt><dd>Os 20 programas da classificação da FACEPE (nov/2026), em três estágios: Ideação, Operação e
+          Aceleração. Os programas podem ser combinados e repetidos, em qualquer ordem.</dd>
+        <dt>Fora da esteira</dt><dd>Os programas transversais (como Pró-Startups Incubadoras e Inova C.A.T.) e os que
+          não estão na oferta atual (como PAPPE e PEPE). Continuam na base, mas não entram nas análises.</dd>
+        <dt>Participação (apoio)</dt><dd>Coordenar um projeto ou receber uma bolsa: no extrato, processo com ao menos um
           pagamento; nos resultados publicados, proposta aprovada.</dd>
-        <dt>Passagem anterior</dt><dd>Participação num programa da esteira com data anterior à do edital ou estágio
-          analisado.</dd>
+        <dt>Papel</dt><dd>Coordenação de projeto; bolsa de projeto (BFI ou BCT, as "bolsas de projetos específicos" da
+          FACEPE, de quem trabalha num projeto ou de quem empreende); empresa executora.</dd>
+        <dt>Apoio anterior</dt><dd>Participação num programa da esteira, de qualquer estágio, com data anterior à do
+          edital ou estágio analisado. Mostra a ordem no tempo, e não que um programa levou ao outro.</dd>
+        <dt>Ao mesmo tempo</dt><dd>Dois apoios de programas diferentes em que o segundo começou antes do fim do
+          primeiro.</dd>
         <dt>Empresa</dt><dd>A instituição executora de um projeto de subvenção, identificada pela sigla do extrato
           (sem CNPJ) ou pela razão social publicada.</dd>
         <dt>Orientação</dt><dd>Orientar um projeto ou uma bolsa; ligada à pessoa só pelo nome, por isso tratada como
@@ -274,29 +291,34 @@
   <section id="aba-conclusao" class="aba" aria-labelledby="t-conclusao" hidden>
     <div class="capitulo-numero">Capítulo 6 de 6</div>
     <h2 id="t-conclusao">Conclusão</h2>
-    <p class="lead">A esteira funciona como trilha, mas só em parte.</p>
+    <p class="lead">A esteira alimenta os estágios avançados só em parte, e quem volta a ela a percorre de forma fluida.</p>
 
     <h3>O caminho até aqui</h3>
     <ol class="roteiro-resumo">
-      <li><a href="#trilha"><strong>A trilha existe</strong></a>: metade dos projetos do Tecnova III (9 de 19) veio de
-        programas anteriores da esteira, quase todos pela Operação. Mas ela não é o único caminho: na Aceleração, 19% dos
-        coordenadores passaram antes por ela.</li>
-      <li><a href="#circulacao"><strong>Mas se circula pouco</strong></a>: das 131 mudanças de programa, 63 são para o
-        lado; das pessoas e das empresas que entraram até setembro de 2024, só 11% e 19%, respectivamente, foram
-        apoiadas depois por outro programa da esteira. Não é por abandono: só 3% dos processos foram cancelados.</li>
-      <li><a href="#interrupcao"><strong>Ela se interrompe no tempo e no território</strong></a>: a Aceleração ficou 55
-        meses sem edital, e nenhum dos 111 projetos de Operação encerrados entre 2021 e 2023 encontrou um edital de
-        Aceleração em até três meses. E quanto mais avançado o estágio, mais concentrado na Região Metropolitana.</li>
-      <li><a href="#proposta"><strong>Por isso propomos</strong></a>: duas janelas fixas de Aceleração por ano, que
-        teriam alcançado 96% dos projetos de Operação em até três meses (foram 54%), e acompanhar a trilha a cada novo
-        extrato do AgilFAP.</li>
+      <li><a href="#trilha"><strong>Quem chega já teve apoio?</strong></a> Em parte. No Tecnova III, 10 dos 19
+        projetos tinham apoio anterior da esteira, quase todos pela Operação; nos editais desde 2024, 40% dos
+        beneficiários de Aceleração e 28% dos de Operação. Mas a esteira não é o único caminho: 150 das 192 pessoas
+        apoiadas na Aceleração chegaram sem apoio anterior dela.</li>
+      <li><a href="#circulacao"><strong>Como se percorre</strong></a>: a maioria tem um único apoio (86% das pessoas e
+        76% das empresas). Quem volta combina programas de estágios diferentes nas duas direções do desenho, muitas vezes
+        ao mesmo tempo (46 pessoas e 23 empresas), e 45 pessoas passaram de bolsistas a coordenadoras. Quase ninguém
+        desiste no meio: 3% dos processos foram cancelados.</li>
+      <li><a href="#interrupcao"><strong>Onde a oferta falhou</strong></a>: a Aceleração ficou mais de quatro anos sem
+        edital (de dezembro de 2019 a 2024), e nenhum dos 111 projetos de Operação encerrados de 2021 a 2023 encontrou
+        um edital de Aceleração em até três meses. E quanto mais avançado o estágio, mais concentrado na Região
+        Metropolitana (84% dos projetos de Aceleração).</li>
+      <li><a href="#proposta"><strong>Por isso propomos</strong></a>: duas janelas fixas de Aceleração por ano (de
+        janeiro a fevereiro e de julho a agosto), que teriam alcançado 86% dos projetos de Operação em até três meses
+        (no calendário que houve, 32%), e acompanhar a esteira a cada novo extrato do AgilFAP. Os números do calendário
+        são provisórios até a inclusão das datas do COMPET AME e do Startup NE.</li>
     </ol>
 
     <h3>Limites</h3>
-    <p>Os dados mostram só quem foi aprovado, e não quem tentou; parte dos editais recentes da esteira não veio no
-      extrato e aparece só pelos resultados publicados; as empresas são identificadas pela sigla ou pela razão social,
-      sem CNPJ. Por isso, as passagens anteriores e a continuidade são um piso: os números reais podem ser maiores. As
-      ressalvas de cada número estão na página de cada gráfico.</p>
+    <p>Os dados mostram só quem foi aprovado, e não quem tentou; não mostram os sócios das empresas, que o AgilFAP não
+      registra, nem os apoios de outras agências; e as empresas são identificadas pela sigla ou pela razão social, sem
+      CNPJ. Por isso, os apoios anteriores são um piso, e um único apoio não quer dizer que o empreendimento parou. A
+      lista completa, com o efeito de cada limite e o que fica para trabalhos futuros, está na aba
+      <a href="#limites">Limites</a>; as ressalvas de cada número, na página de cada gráfico.</p>
 
     <h3>Perguntas para a SECTI-PE/FACEPE</h3>
     <p class="nota">As respostas mudam a leitura dos capítulos.<span data-so-site data-com-formulario hidden> Para
@@ -306,12 +328,101 @@
     <h3>Próximos passos</h3>
     <ul class="guia">
       <li>Discutir a proposta de calendário com a SECTI-PE/FACEPE.</li>
+      <li>Saber da SECTI-PE/FACEPE que combinações entre programas são o caminho previsto e quais são complementares,
+        para separar as duas coisas nas análises.</li>
       <li>Receber as respostas a essas perguntas e, se possível, um extrato atualizado, com os editais que faltam, os
-        estudantes bolsistas das escolas e as propostas não aprovadas.</li>
-      <li>Refazer as consultas com os dados novos e atualizar este painel.</li>
+        estudantes bolsistas das escolas, as propostas não aprovadas e o CNPJ das empresas.</li>
+      <li>Incluir as datas do COMPET AME e do Startup NE no calendário, refazer as consultas com os dados novos e
+        atualizar este painel.</li>
     </ul>
     <p class="nota">Para ir além da narrativa: todos os gráficos na aba <a href="#graficos">Gráficos</a>, consultas ao
-      vivo na aba <a href="#perguntar">Perguntar</a> e o caminho dos dados na aba <a href="#pilha">Como funciona</a>.</p>
+      vivo na aba <a href="#perguntar">Perguntar</a>, o caminho dos dados na aba <a href="#pilha">Como funciona</a> e o
+      que os dados não mostram na aba <a href="#limites">Limites</a>.</p>
+  </section>
+
+  <!-- ── Limites (01/12/2026): o que os dados não mostram e os trabalhos futuros ── -->
+  <section id="aba-limites" class="aba" aria-labelledby="t-limites" hidden>
+    <h2 id="t-limites">Limites do trabalho</h2>
+    <p class="lead">Os números deste painel descrevem o que a base registra: apoios da FACEPE aprovados, ligados por
+      pessoa e por empresa. Eles mostram a ordem no tempo, e não que um programa levou ao outro. Abaixo, o que a base
+      não vê, como os dados foram ligados e o que isso muda em cada número. Parte desta lista veio da avaliação do
+      painel por gestores da SECTI-PE e da FACEPE.</p>
+
+    <h3>O que a base não vê</h3>
+    <ul class="guia lista-limites">
+      <li><strong>Sócios e equipe.</strong> O AgilFAP não registra o quadro societário das empresas: a pessoa só fica
+        ligada à empresa pelo projeto que coordenou. Uma bolsista do Pernambucanas Inovadoras, da Jornada REPE ou do
+        COMPET Superior que depois virou sócia de uma empresa apoiada não aparece nessa trajetória.
+        <em>Efeito:</em> os apoios anteriores e a passagem de bolsista a coordenador são um piso.</li>
+      <li><strong>Quem tentou.</strong> Só entram os aprovados (no extrato, processo com ao menos um pagamento; nos
+        resultados publicados, proposta aprovada). Quem tentou um programa e não foi aprovado não aparece.
+        <em>Efeito:</em> não dá para separar quem não tentou de quem tentou e não passou, nem medir a procura.</li>
+      <li><strong>Apoios de fora da FACEPE.</strong> SEBRAE, FINEP, incubadoras, aceleradoras e investidores não estão
+        na base. <em>Efeito:</em> quem chega à Aceleração "sem apoio anterior" pode ter tido apoio de outra fonte, e um
+        único apoio da esteira não quer dizer que o empreendimento parou.</li>
+      <li><strong>Editais fora do extrato.</strong> 23 dos 43 editais da esteira só existem nos resultados publicados:
+        os contratados depois da data do extrato (28/09/2026) e alguns anteriores, como o COMPET Médio-Tec 04/2024 e o
+        Espaço CRIA 11/2024. <em>Efeito:</em> neles não há vigência, desfecho, região nem a equipe de bolsistas (nas
+        escolas, só os professores aparecem), e a pessoa é ligada ao resto da base pelo nome publicado.</li>
+      <li><strong>Setor, maturidade e incubação.</strong> O extrato tem a área econômica, mas ela não foi informada em
+        61% dos processos de subvenção; não há a fase de maturidade do negócio nem o registro de incubação.
+        <em>Efeito:</em> não dá para comparar setores, nem saber se empresas incubadas usam mais a esteira.</li>
+    </ul>
+
+    <h3>Como os dados foram ligados</h3>
+    <ul class="guia lista-limites">
+      <li><strong>Empresas sem CNPJ.</strong> A empresa é a sigla da instituição executora no extrato ou a razão social
+        publicada; pares de grafias diferentes foram conferidos à mão. <em>Efeito:</em> uma empresa que mudou de nome
+        ou de sigla fica sem ligação, e os resultados pela empresa são um limite inferior.</li>
+      <li><strong>Pessoas.</strong> No extrato, a pessoa é o pseudônimo do CPF. Quem só existe nos resultados
+        publicados é identificado pelo nome: homônimos não são distinguidos, e grafias diferentes podem separar a mesma
+        pessoa. Nenhum CPF aparece no painel.</li>
+      <li><strong>Papel na bolsa de projeto.</strong> As bolsas BFI e BCT são de quem trabalha num projeto ou de quem
+        empreende; os dados não distinguem os dois casos. O "orientador" é ligado à pessoa só pelo nome, e o seu
+        significado nos projetos de subvenção ainda não foi confirmado: por isso a orientação é contada à parte.</li>
+      <li><strong>Datas.</strong> A ordem no tempo usa o início da vigência ou, sem ela, a data do resultado. Os apoios
+        que só existem nos resultados publicados não têm data de fim. <em>Efeito:</em> para eles, não se sabe se dois
+        apoios foram ao mesmo tempo ("sem data de fim" nos gráficos).</li>
+      <li><strong>Região.</strong> É a da instituição executora, e só no extrato: não necessariamente onde o projeto
+        atua.</li>
+    </ul>
+
+    <h3>Classificação, calendário e validação</h3>
+    <ul class="guia lista-limites">
+      <li><strong>Classificação dos programas.</strong> É a da FACEPE em nov/2026, aplicada a todos os anos. Os
+        programas transversais e os que não estão na oferta atual ficam fora, e o COMPET AME (2024) é tratado como
+        edital anterior do COMPET Mulheres. <em>Efeito:</em> outra classificação muda os números; no Tecnova III, os
+        projetos com apoio anterior passariam de 10 para até 13 de 19 se os programas de fora entrassem.</li>
+      <li><strong>Caminho previsto.</strong> A base não diz que combinações entre programas a SECTI-PE/FACEPE espera.
+        <em>Efeito:</em> o painel mostra a ordem e a simultaneidade dos apoios, sem julgar se uma combinação era a
+        prevista, complementar ou fora do desenho.</li>
+      <li><strong>Calendário.</strong> As datas vêm da página de editais e dos cronogramas publicados, conferidas à mão
+        nos casos com fases, rodadas ou prorrogações. Faltam as do COMPET AME e do Startup NE, e o Global.PE 29/2026 não
+        tem edital publicado. <em>Efeito:</em> a espera e a proposta de calendário são provisórias; a proposta também não
+        considera orçamento, prazos internos nem capacidade de avaliação.</li>
+      <li><strong>Validação.</strong> Até agora, a avaliação foi preliminar: dois gestores (um da SECTI-PE e um da
+        Diretoria de Inovação da FACEPE) avaliaram a versão anterior do painel: os dois deram a nota máxima à utilidade
+        e notas menores à confiabilidade e à completude (2 e 3, numa escala de 1 a 4). As correções vieram desse retorno (a classificação dos programas e a leitura
+        da esteira como fluida); a confirmação dos resultados depende das respostas às perguntas da
+        <a href="#conclusao">Conclusão</a>.</li>
+    </ul>
+
+    <h3>Trabalhos futuros</h3>
+    <ul class="guia">
+      <li><strong>Com o CNPJ das empresas</strong>: setor (CNAE), idade, porte e quadro societário nos dados abertos da
+        Receita Federal, para ligar aos projetos os sócios que não coordenaram e comparar a esteira por setor e por
+        região.</li>
+      <li><strong>Com a SECTI-PE/FACEPE</strong>: definir que combinações entre programas são o caminho previsto, para
+        separar o percurso previsto do complementar; confirmar o papel dos bolsistas e do "orientador".</li>
+      <li><strong>Com outras fontes</strong>: incubação, maturidade do negócio e apoios de outras agências (SEBRAE,
+        FINEP, investidores), para saber se quem chega à Aceleração sem apoio da esteira veio de outro caminho.</li>
+      <li><strong>Com um extrato atualizado</strong>: os editais que faltam, as propostas não aprovadas (para separar
+        quem não tentou de quem não passou) e os estudantes bolsistas das escolas.</li>
+      <li><strong>Programas transversais</strong>: medir o papel das incubadoras (Pró-Startups Incubadoras, Inova
+        C.A.T.), das redes e das missões quando houver dados que liguem esses programas às empresas.</li>
+      <li><strong>Calendário</strong>: coletar as datas do COMPET AME e do Startup NE e refazer a espera e a
+        proposta.</li>
+    </ul>
   </section>
 
   <footer>
@@ -325,6 +436,6 @@
 </main>
 
 <dialog id="ampliar" aria-label="Gráfico ampliado"><img alt=""><button type="button" class="fechar" aria-label="Fechar">×</button></dialog>
-<script type="module" src="js/painel.js?v=6b0dc0da"></script>
+<script type="module" src="js/painel.js?v=6b117bcf"></script>
 </body>
 </html>

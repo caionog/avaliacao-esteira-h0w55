@@ -7,8 +7,9 @@ PREFIX facepe: <http://gic.ufrpe.br/facepe-inovacao/vocabulary/facepe#>
 # (scrapper/figura_esteira.py) e a continuidade depois de cada programa
 # (scrapper/medir_continuidade.py): a ordem no tempo vem de dt_referencia, e o desempate entre
 # processos da mesma data é feito no script, pela ordem dos editais.
-# Só a esteira: o estágio "A classificar" não tem nr_ordem_estagio, então os programas fora das
-# três colunas do pôster ficam de fora pelo próprio padrão da consulta.
+# Só a esteira (classificação da FACEPE de nov/2026): a categoria "Transversal" não tem
+# nr_ordem_estagio e os programas fora da oferta atual não têm estágio, então ficam de fora pelo
+# próprio padrão da consulta.
 SELECT ?participante ?tipo ?programa ?ordemEstagio ?edital ?dataReferencia ?inicio ?fim
 WHERE {
 	{
